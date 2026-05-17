@@ -1,0 +1,1470 @@
+```
+<head>
+<style>
+body{margin:0;padding:0}
+:root{--bg:rgba(28,28,30,0.75);--card:rgba(255,255,255,0.06);--card-h:rgba(255,255,255,0.1);--bd:rgba(255,255,255,0.08);--blue:#3283FA;--blue-g:rgba(50,131,250,0.2);--pink:#FF4D79;--green:#34C759;--orange:#FF9500;--red:#FF3B30;--t1:#F5F5F7;--t2:#EBEBF599;--rl:24px;--rm:16px;--rs:10px;--f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#mvu-root{background:var(--bg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--bd);border-radius:var(--rl);box-shadow:0 12px 40px rgba(0,0,0,0.4);overflow:hidden;max-width:1100px;margin:12px auto;font-family:var(--f);color:var(--t1);-webkit-font-smoothing:antialiased}
+.sum-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--bd);cursor:pointer;user-select:none;flex-wrap:wrap;gap:6px 12px}
+.sum-l{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--t1)}
+.sum-r{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2)}
+.sum-money{color:var(--green);font-weight:700;font-size:14px}
+.sum-arr{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;background:var(--card);border-radius:50%;transition:transform 0.3s}
+.bottom-bar{display:flex;justify-content:flex-end;align-items:center;padding:8px 16px;border-top:1px solid var(--bd);background:rgba(255,255,255,0.02)}
+.bottom-toggle{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:var(--card);border:1px solid var(--bd);border-radius:999px;color:var(--t2);cursor:pointer;font-size:11px;font-weight:500;transition:all 0.2s;user-select:none}
+.bottom-toggle:hover{background:var(--card-h);border-color:var(--blue);color:var(--t1)}
+.bottom-toggle .ba{display:inline-block;font-size:10px;transition:transform 0.3s}
+.bottom-toggle.collapsed .ba{transform:rotate(180deg)}
+.m-body.off{display:none}
+.glance{display:flex;gap:6px;padding:10px 18px;overflow-x:auto;border-bottom:1px solid var(--bd);font-size:11px}
+.glance::-webkit-scrollbar{display:none}
+.gc{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:var(--card);border:1px solid var(--bd);border-radius:999px;white-space:nowrap;color:var(--t2);flex-shrink:0}
+.gc .v{color:var(--t1);font-weight:600}
+.m-body{display:flex;flex-direction:column}
+.top-zone.off{display:none}
+
+/* === 顶部内心想法区 === */
+.top-zone{padding:10px 18px;background:linear-gradient(180deg,rgba(50,131,250,0.04),transparent);border-bottom:1px solid var(--bd)}
+.top-thought{background:linear-gradient(135deg,rgba(50,131,250,0.1),rgba(50,131,250,0.02));border:1px solid rgba(50,131,250,0.2);border-radius:var(--rs);padding:10px 14px;font-size:13px;color:#D1D5DB;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+
+/* === 双栏布局区 === */
+.split-zone{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.col-l{border-right:1px solid var(--bd);display:flex;flex-direction:column}
+.col-r{display:flex;flex-direction:column}
+.col-title{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:13px;font-weight:600;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.col-title.lcol{color:var(--pink)}
+.col-title.lcol::before{content:'';display:block;width:4px;height:14px;background:var(--pink);border-radius:4px}
+.col-title.rcol{color:var(--blue)}
+.col-title.rcol::before{content:'';display:block;width:4px;height:14px;background:var(--blue);border-radius:4px}
+.col-title .cnt{margin-left:auto;font-size:10px;padding:2px 8px;background:var(--card);border-radius:999px;color:var(--t2);font-weight:500}
+.col-body{padding:12px 16px;flex:1}
+
+/* === 右栏Tab切换 === */
+.tab-bar{display:flex;gap:4px;padding:8px 8px 0;border-bottom:1px solid var(--bd);overflow-x:auto;background:rgba(255,255,255,0.02)}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-i{flex:1;min-width:80px;padding:9px 12px;text-align:center;font-size:12px;font-weight:500;color:var(--t2);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.tab-i:hover{color:var(--t1);background:rgba(255,255,255,0.03)}
+.tab-i.on{color:var(--blue);border-bottom-color:var(--blue);background:rgba(50,131,250,0.05);font-weight:600}
+.tab-i .tb-num{display:inline-block;margin-left:4px;padding:0 6px;font-size:10px;background:var(--card);border-radius:999px;color:var(--t2);font-weight:500}
+.tab-i.on .tb-num{background:rgba(50,131,250,0.2);color:var(--blue)}
+.tab-body{padding:12px 16px;flex:1}
+.tab-pane{display:none}
+.tab-pane.on{display:block;animation:fs 0.2s ease}
+
+/* === 复用旧样式 === */
+.l2{margin-top:8px;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden}
+.l2h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;cursor:pointer;user-select:none;font-size:13px;font-weight:500;background:rgba(0,0,0,0.12);transition:background 0.15s}
+.l2h:hover{background:rgba(0,0,0,0.2)}
+.l2h .ar{font-size:10px;color:var(--t2);transition:transform 0.2s}
+.l2.on>.l2h .ar{transform:rotate(90deg);color:var(--blue)}
+.l2b{display:none;padding:10px 14px;border-top:1px solid var(--bd)}
+.l2.on>.l2b{display:block}
+.l3{margin-top:6px;border:1px dashed rgba(255,255,255,0.06);border-radius:8px}
+.l3h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;cursor:pointer;user-select:none;font-size:12px;color:var(--t2)}
+.l3h:hover{color:var(--t1)}
+.l3.on>.l3h{color:var(--pink)}
+.l3b{display:none;padding:8px 12px;border-top:1px dashed rgba(255,255,255,0.04)}
+.l3.on>.l3b{display:block}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:12px}
+.kv .k{color:var(--t2);white-space:nowrap}
+.kv .v{color:var(--t1);word-break:break-word}
+.sr{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px}
+.sb{background:rgba(0,0,0,0.15);padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+.sb .k{font-size:11px;color:var(--t2);margin-bottom:3px}
+.sb .v{font-size:15px;font-weight:700}
+.sb .v.g{color:var(--green)}.sb .v.p{color:var(--pink)}.sb .v.o{color:var(--orange)}.sb .v.b{color:var(--blue)}
+.pw{margin:6px 0}
+.pl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:var(--t2)}
+.pt{width:100%;height:6px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden;position:relative}
+.pf{height:100%;border-radius:999px;transition:width 0.4s}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.tb{background:linear-gradient(135deg,rgba(50,131,250,0.1),rgba(50,131,250,0.02));border:1px solid rgba(50,131,250,0.2);border-radius:var(--rs);padding:10px 14px;font-size:13px;color:#D1D5DB;display:flex;gap:8px;align-items:flex-start}
+.np{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.npi{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;background:var(--card);border:1px solid var(--bd);border-radius:999px;font-size:12px;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.npi:hover{background:var(--card-h)}
+.npi.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px var(--blue-g)}
+.npi.live{border-color:rgba(50,131,250,0.45)}
+.npi.dim{opacity:0.55;border-style:dashed}
+#npc-list{padding:8px 12px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,0.02)}
+#npc-select{width:100%;padding:8px 12px;background:rgba(0,0,0,0.3);color:var(--t1);border:1px solid var(--bd);border-radius:8px;font-size:12px;font-family:var(--f);appearance:none;-webkit-appearance:none;cursor:pointer;margin-top:8px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+#npc-select:focus{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-g)}
+#npc-select option{background:#1c1c1e;color:var(--t1);padding:4px 8px}
+#npc-select optgroup{color:var(--t2);font-style:normal;font-size:11px;padding:4px 0;background:#1c1c1e}
+.si{display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);margin-top:8px}
+.si:first-child{margin-top:0}
+.btn{padding:5px 14px;background:rgba(255,149,0,0.15);color:var(--orange);border:1px solid rgba(255,149,0,0.3);border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn:hover{background:rgba(255,149,0,0.3)}
+.btn.off{opacity:0.4;cursor:not-allowed}
+.mi{padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);margin-top:8px;cursor:pointer;transition:all 0.2s}
+.mi:hover{background:var(--card-h);transform:translateY(-1px)}
+.mi:first-child{margin-top:0}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;z-index:9999;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.toast.show{opacity:1}
+.av{width:18px;height:18px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);border:1px solid var(--bd);cursor:pointer;font-size:9px;font-weight:700;color:var(--t1);transition:all 0.2s}
+.av:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-g)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av-lg{width:44px;height:44px;font-size:17px;border-width:2px}
+@keyframes fs{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,121,0.5)}50%{box-shadow:0 0 0 6px rgba(255,77,121,0)}}
+.bp-live{animation:bpulse 1.8s ease-in-out infinite}
+
+/* === 身体部位专用 === */
+.bcard{background:rgba(0,0,0,0.15);border:1px solid rgba(255,255,255,0.04);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.bcard-l{border-left:3px solid var(--pink)}
+.bbar{width:100%;height:8px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden;position:relative}
+.bbar-f{height:100%;border-radius:999px;transition:width 0.5s}
+.bbar-mark{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.25)}
+.btick{display:flex;justify-content:space-between;font-size:9px;color:var(--t2);margin-top:2px;opacity:0.6}
+.bdesc{font-size:12px;color:var(--t1);line-height:1.55;padding:8px 10px;background:rgba(0,0,0,0.12);border-radius:8px;border-left:3px solid var(--pink)}
+.bdesc.cold{border-left-color:var(--t2)}
+.bdesc.warm{border-left-color:#eb2f96}
+.bdesc.hot{border-left-color:var(--red)}
+.lmeter{width:32px;height:44px;border:2px solid rgba(235,47,150,0.3);border-radius:0 0 8px 8px;overflow:hidden;position:relative;background:rgba(0,0,0,0.2);flex-shrink:0}
+.lmeter-f{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(255,255,255,0.5),rgba(235,47,150,0.6));transition:height 0.4s}
+
+/* === 地图俯视图（mapview） === */
+.mapview{position:relative;width:100%;aspect-ratio:1.35;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(52,199,89,0.06) 0%,rgba(52,199,89,0.04) 18%,rgba(50,131,250,0.05) 22%,rgba(50,131,250,0.07) 48%,rgba(255,149,0,0.06) 52%,rgba(255,149,0,0.08) 75%,rgba(255,59,48,0.08) 79%,rgba(255,59,48,0.12) 100%);border:1px solid var(--bd);margin-bottom:10px;box-shadow:inset 0 0 60px rgba(0,0,0,0.25)}
+.mapview::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(255,255,255,0.012) 14px,rgba(255,255,255,0.012) 28px),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,0.04),transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(0,0,0,0.15),transparent 60%);pointer-events:none}
+.mapview::after{content:'';position:absolute;left:48%;top:18%;bottom:0;width:2px;background:linear-gradient(180deg,rgba(50,131,250,0.35),rgba(50,131,250,0.15) 50%,rgba(150,200,255,0.4));border-radius:999px;opacity:0.5;transform:rotate(8deg);transform-origin:top center;pointer-events:none}
+.marea{position:absolute;border-radius:10px;padding:18px 8px 8px;box-sizing:border-box;backdrop-filter:blur(2px)}
+.marea-label{position:absolute;top:4px;left:8px;font-size:10px;font-weight:700;background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:6px;letter-spacing:0.3px;display:flex;align-items:center;gap:4px;z-index:2}
+.marea-cnt{font-size:9px;background:rgba(255,255,255,0.15);padding:0 5px;border-radius:999px;color:#fff}
+.mpin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all 0.2s;z-index:3}
+.mpin:hover{z-index:20;transform:translate(-50%,-50%) scale(1.18)}
+.mpin-dot{width:9px;height:9px;border-radius:50%;border:2px solid rgba(255,255,255,0.95);box-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.mpin-label{font-size:9px;background:rgba(0,0,0,0.78);color:#fff;padding:2px 6px;border-radius:4px;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis;font-weight:500;letter-spacing:0.2px}
+.mpin.here{z-index:15}
+.mpin.here .mpin-dot{width:14px;height:14px;background:var(--red)!important;border-color:#fff;animation:hpulse 1.4s ease-in-out infinite}
+.mpin.here .mpin-label{background:var(--red);font-weight:700;box-shadow:0 2px 10px rgba(255,59,48,0.5)}
+.mpin.ctl-me .mpin-dot{background:var(--green)}
+.mpin.ctl-other .mpin-dot{background:var(--orange)}
+.mpin.ctl-none .mpin-dot{background:#999}
+@keyframes hpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,0.65),0 2px 8px rgba(0,0,0,0.5)}50%{box-shadow:0 0 0 10px rgba(255,59,48,0),0 2px 8px rgba(0,0,0,0.5)}}
+.compass{position:absolute;top:8px;right:8px;width:38px;height:38px;border:1.5px solid rgba(255,255,255,0.25);border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,0.55),rgba(0,0,0,0.3));z-index:5;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--t2)}
+.compass::before{content:'N';position:absolute;top:3px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--red);font-weight:800}
+.compass::after{content:'';position:absolute;top:9px;left:50%;width:2px;height:11px;background:linear-gradient(180deg,var(--red) 0%,var(--red) 50%,rgba(255,255,255,0.4) 50%,rgba(255,255,255,0.4) 100%);transform:translateX(-50%)}
+.mscale{position:absolute;bottom:6px;left:8px;font-size:9px;color:rgba(255,255,255,0.55);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,0.4);padding:2px 6px;border-radius:4px}
+.mscale-bar{width:30px;height:3px;background:linear-gradient(90deg,#fff 0%,#fff 50%,transparent 50%,transparent 100%);background-size:6px 100%;border:1px solid rgba(255,255,255,0.5)}
+.mlegend{display:flex;gap:10px;font-size:10px;color:var(--t2);margin:6px 0 10px;flex-wrap:wrap;justify-content:center;padding:6px 10px;background:rgba(0,0,0,0.18);border-radius:6px}
+.mlegend-i{display:inline-flex;align-items:center;gap:4px}
+.mlegend-d{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,0.6)}
+.mpin-label{font-size:9px;background:rgba(0,0,0,0.78);color:#fff;padding:2px 6px;border-radius:4px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis;font-weight:500;letter-spacing:0.2px}
+.mpin.active .mpin-dot{box-shadow:0 0 0 3px rgba(255,255,255,0.4),0 2px 8px rgba(0,0,0,0.5)}
+.mpin.active .mpin-label{background:var(--blue);color:#fff;font-weight:700}
+.mpin-icon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:11px;background:rgba(0,0,0,0.7);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.4)}
+
+/* === 地图点位详情卡 === */
+.mdetail{margin-top:10px;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;background:linear-gradient(135deg,rgba(50,131,250,0.06),rgba(50,131,250,0.01))}
+.mdetail-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(50,131,250,0.12);border-bottom:1px solid var(--bd)}
+.mdetail-title{font-size:14px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.mdetail-title .ic{font-size:16px;flex-shrink:0}
+.mdetail-title .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdetail-close{background:rgba(255,255,255,0.08);border:none;color:var(--t2);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+.mdetail-close:hover{background:var(--red);color:#fff}
+.mdetail-body{padding:10px 14px;font-size:12px;line-height:1.6;color:var(--t1)}
+.mdetail-row{display:flex;gap:8px;padding:3px 0;font-size:12px}
+.mdetail-row .k{color:var(--t2);min-width:60px;flex-shrink:0;font-weight:500}
+.mdetail-row .v{color:var(--t1);flex:1;word-break:break-all}
+.mdetail-desc{margin-top:6px;padding:8px 10px;background:rgba(0,0,0,0.18);border-radius:6px;border-left:2px solid var(--blue);color:#D1D5DB;font-size:12px;line-height:1.55}
+.mdetail-feat{margin-top:6px;padding:8px 10px;background:rgba(255,149,0,0.06);border-radius:6px;border-left:2px solid var(--orange);color:var(--t1);font-size:12px;line-height:1.55}
+.mdetail-feat .ti{color:var(--orange);font-weight:600;margin-right:4px}
+.mdetail-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.mdetail-tag{font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.08);color:var(--t2);border:1px solid var(--bd)}
+.mdetail-tag.ctl-me{background:rgba(52,199,89,0.18);color:var(--green);border-color:rgba(52,199,89,0.35)}
+.mdetail-tag.ctl-other{background:rgba(255,149,0,0.18);color:var(--orange);border-color:rgba(255,149,0,0.35)}
+.mdetail-tag.sec-good{background:rgba(52,199,89,0.12);color:var(--green)}
+.mdetail-tag.sec-bad{background:rgba(255,59,48,0.15);color:var(--red)}
+.mdetail-actions{display:flex;gap:8px;padding:8px 14px 12px}
+.mdetail-btn{flex:1;padding:8px 12px;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:4px}
+.mdetail-btn.go{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;box-shadow:0 2px 8px rgba(50,131,250,0.3)}
+.mdetail-btn.go:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(50,131,250,0.45)}
+.mdetail-btn.go.here{background:rgba(52,199,89,0.15);color:var(--green);box-shadow:none;cursor:default}
+.mdetail-btn.go.here:hover{transform:none}
+.mdetail-btn.scout{background:rgba(255,149,0,0.15);color:var(--orange);border:1px solid rgba(255,149,0,0.35)}
+.mdetail-btn.scout:hover{background:rgba(255,149,0,0.25)}
+.mdetail-npc{margin-top:6px;padding:8px 10px;background:rgba(255,77,121,0.06);border-radius:6px;border-left:2px solid var(--pink);color:var(--t1);font-size:12px;line-height:1.55}
+.mdetail-npc .ti{color:var(--pink);font-weight:600;margin-right:4px}
+.mdetail-empty{padding:16px;text-align:center;color:var(--t2);font-size:12px}
+
+/* === 响应式：窄屏堆叠双栏 === */
+@media(max-width:780px){
+  .split-zone{grid-template-columns:1fr}
+  .col-l{border-right:none;border-bottom:1px solid var(--bd)}
+  .col-title{position:relative}
+  .nd-split{grid-template-columns:1fr!important}
+}
+
+/* === NPC详情区双栏 === */
+.nd-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.nd-col-l,.nd-col-r{min-width:0}
+.nd-col-r .bcard{margin-bottom:8px}
+@media(max-width:480px){
+  .sr{grid-template-columns:repeat(2,1fr)}
+  .sum-r{gap:6px;font-size:11px}
+  .top-grid{grid-template-columns:1fr}
+  .tab-i{min-width:70px;padding:8px;font-size:11px}
+  .col-body,.tab-body{padding:10px 12px}
+  .top-zone{padding:12px 14px}
+}
+
+/* === 地图地点详情模态 === */
+.map-modal{position:fixed;inset:0;background:rgba(15,15,18,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:9999;display:none;flex-direction:column;animation:mmFade 0.25s ease}
+.map-modal.show{display:flex}
+.mm-header{padding:14px 16px;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,0.4);border-bottom:1px solid var(--bd);flex-shrink:0}
+.mm-back{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--t1);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;line-height:1}
+.mm-back:hover{background:var(--card-h);transform:translateX(-3px);border-color:var(--blue);color:var(--blue)}
+.mm-title{flex:1;min-width:0;font-size:17px;font-weight:700;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-mock-tag{font-size:9px;padding:2px 6px;background:rgba(255,149,0,0.2);color:var(--orange);border-radius:4px;margin-left:6px;font-weight:500;vertical-align:middle}
+.mm-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.mm-gallery{position:relative;width:100%;aspect-ratio:16/10;background:rgba(0,0,0,0.35);border:1px solid var(--bd);border-radius:14px;overflow:hidden;flex-shrink:0}
+.mm-track{display:flex;width:100%;height:100%;scroll-snap-type:x mandatory;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.mm-track::-webkit-scrollbar{display:none}
+.mm-slide{flex-shrink:0;width:100%;height:100%;scroll-snap-align:center;position:relative;display:flex;align-items:center;justify-content:center}
+.mm-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-slide.empty{background:linear-gradient(135deg,rgba(50,131,250,0.05),rgba(50,131,250,0.01));cursor:pointer;flex-direction:column;gap:8px;color:var(--t2);font-size:13px;border:2px dashed rgba(255,255,255,0.08)}
+.mm-slide.empty:hover{background:linear-gradient(135deg,rgba(50,131,250,0.12),rgba(50,131,250,0.04));color:var(--blue);border-color:rgba(50,131,250,0.4)}
+.mm-slide-icon{font-size:36px;opacity:0.7}
+.mm-del{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.7);border:none;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;z-index:5}
+.mm-del:hover{background:var(--red);transform:scale(1.08)}
+.mm-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,0.55);border:none;color:#fff;font-size:16px;cursor:pointer;z-index:6;display:flex;align-items:center;justify-content:center;transition:all 0.2s;opacity:0.8}
+.mm-arrow:hover:not(:disabled){background:rgba(0,0,0,0.85);opacity:1}
+.mm-arrow.l{left:10px}.mm-arrow.r{right:10px}
+.mm-arrow:disabled{opacity:0.25;cursor:not-allowed}
+.mm-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5;background:rgba(0,0,0,0.4);padding:4px 8px;border-radius:999px}
+.mm-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:all 0.25s}
+.mm-dot.on{background:#fff;width:20px;border-radius:999px}
+.mm-info{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mm-info .mm-tags{display:flex;flex-wrap:wrap;gap:5px}
+.mm-desc{font-size:13px;color:#D1D5DB;line-height:1.65;padding:10px 12px;background:rgba(0,0,0,0.18);border-left:3px solid var(--blue);border-radius:6px}
+.mm-feat{font-size:13px;color:var(--t1);line-height:1.65;padding:10px 12px;background:rgba(255,149,0,0.08);border-left:3px solid var(--orange);border-radius:6px}
+.mm-feat b{color:var(--orange);margin-right:4px}
+.mm-npc{font-size:13px;color:var(--t1);line-height:1.65;padding:10px 12px;background:rgba(255,77,121,0.08);border-left:3px solid var(--pink);border-radius:6px}
+.mm-npc b{color:var(--pink);margin-right:4px}
+.mm-footer{padding:14px 16px;background:rgba(0,0,0,0.4);border-top:1px solid var(--bd);flex-shrink:0}
+.mm-tp{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),#1a5fc7);border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(50,131,250,0.4);transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:1px}
+.mm-tp:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(50,131,250,0.55)}
+.mm-tp.here{background:rgba(52,199,89,0.18);color:var(--green);box-shadow:none;cursor:default;border:1px solid rgba(52,199,89,0.4)}
+.mm-tp.here:hover{transform:none;box-shadow:none}
+@keyframes mmFade{from{opacity:0}to{opacity:1}}
+
+/* === 内部结构板块（积木式编辑+独立图库） === */
+.mm-structure{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.mm-struct-head{padding:11px 14px;display:flex;align-items:center;gap:8px;background:rgba(255,77,121,0.08);border-bottom:1px solid var(--bd)}
+.mm-struct-head .ti{flex:1;font-size:13px;font-weight:700;color:var(--pink);display:flex;align-items:center;gap:6px}
+.mm-struct-head .actions{display:flex;gap:6px}
+.mm-struct-btn{padding:5px 12px;background:rgba(255,77,121,0.12);color:var(--pink);border:1px solid rgba(255,77,121,0.3);border-radius:999px;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.18s;display:inline-flex;align-items:center;gap:3px}
+.mm-struct-btn:hover{background:rgba(255,77,121,0.22)}
+.mm-struct-btn.save{background:rgba(52,199,89,0.15);color:var(--green);border-color:rgba(52,199,89,0.35)}
+.mm-struct-btn.save:hover{background:rgba(52,199,89,0.28)}
+.mm-struct-btn.cancel{background:rgba(255,255,255,0.06);color:var(--t2);border-color:var(--bd)}
+.mm-struct-btn.cancel:hover{background:rgba(255,255,255,0.1);color:var(--t1)}
+.mm-struct-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.mm-struct-empty{padding:18px 12px;text-align:center;color:var(--t2);font-size:12px;line-height:1.7;background:rgba(255,255,255,0.02);border:1px dashed var(--bd);border-radius:8px}
+.mm-struct-empty .hint{display:block;margin-top:4px;font-size:11px;opacity:0.75}
+.mm-struct-block{padding:9px 12px;background:rgba(0,0,0,0.18);border-left:3px solid var(--pink);border-radius:6px;font-size:13px;color:#D1D5DB;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.mm-struct-block .bk-ti{display:block;font-size:12px;font-weight:600;color:var(--pink);margin-bottom:3px;letter-spacing:0.5px}
+.mm-struct-edit-area{display:flex;flex-direction:column;gap:8px}
+.mm-struct-textarea{width:100%;min-height:160px;padding:10px 12px;background:rgba(0,0,0,0.3);color:var(--t1);border:1px solid var(--bd);border-radius:8px;font-size:13px;line-height:1.65;font-family:var(--f);resize:vertical;outline:none;box-sizing:border-box}
+.mm-struct-textarea:focus{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,77,121,0.18)}
+.mm-struct-syntax{font-size:11px;color:var(--t2);line-height:1.6;padding:7px 10px;background:rgba(255,77,121,0.04);border-left:2px solid rgba(255,77,121,0.4);border-radius:4px}
+.mm-struct-syntax code{padding:1px 5px;background:rgba(255,77,121,0.1);color:var(--pink);border-radius:3px;font-size:11px}
+.mm-struct-gallery{position:relative;width:100%;aspect-ratio:16/10;background:rgba(0,0,0,0.3);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.mm-struct-track{display:flex;width:100%;height:100%;scroll-snap-type:x mandatory;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.mm-struct-track::-webkit-scrollbar{display:none}
+.mm-struct-slide{flex-shrink:0;width:100%;height:100%;scroll-snap-align:center;position:relative;display:flex;align-items:center;justify-content:center}
+.mm-struct-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-struct-slide.empty{background:linear-gradient(135deg,rgba(255,77,121,0.05),rgba(255,77,121,0.01));cursor:pointer;flex-direction:column;gap:6px;color:var(--t2);font-size:12px;border:2px dashed rgba(255,255,255,0.08)}
+.mm-struct-slide.empty:hover{background:linear-gradient(135deg,rgba(255,77,121,0.12),rgba(255,77,121,0.04));color:var(--pink);border-color:rgba(255,77,121,0.4)}
+.mm-struct-slide-icon{font-size:28px;opacity:0.7}
+.mm-struct-del{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.7);border:none;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.18s;z-index:5}
+.mm-struct-del:hover{background:var(--red);transform:scale(1.08)}
+.mm-struct-arrow{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,0.55);border:none;color:#fff;font-size:14px;cursor:pointer;z-index:6;display:flex;align-items:center;justify-content:center;transition:all 0.18s;opacity:0.8}
+.mm-struct-arrow:hover:not(:disabled){background:rgba(0,0,0,0.85);opacity:1}
+.mm-struct-arrow.l{left:8px}.mm-struct-arrow.r{right:8px}
+.mm-struct-arrow:disabled{opacity:0.25;cursor:not-allowed}
+.mm-struct-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:5;background:rgba(0,0,0,0.4);padding:3px 7px;border-radius:999px}
+.mm-struct-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:all 0.22s}
+.mm-struct-dot.on{background:#fff;width:18px;border-radius:999px}
+
+@media(max-width:480px){.mm-body{padding:12px;gap:10px}.mm-gallery{aspect-ratio:4/3}.mm-struct-gallery{aspect-ratio:4/3}}
+</style>
+<script type="module">
+  window._ms=window._ms||{collapsed:false,activeNpc:null,recentNpcs:[],activeTab:'eco',openL2:{},openL3:{},activePin:null,structSlide:0,structEditing:null};
+  function fm(n){return '¥'+(Number(n)||0).toLocaleString()}
+  function getLastAI(){var msg="";try{var ctx=(typeof SillyTavern!=='undefined'&&SillyTavern.getContext)?SillyTavern.getContext():null;if(ctx&&ctx.chat&&ctx.chat.length){for(var i=ctx.chat.length-1;i>=0;i--){if(!ctx.chat[i].is_user&&!ctx.chat[i].is_system){msg=ctx.chat[i].mes||"";break;}}}}catch(e){}if(!msg){try{var $m=$('.mes[is_user="false"]',window.parent.document);if($m.length===0)$m=$('.mes[is_user="false"]');if($m.length)msg=$m.last().find('.mes_text').text()||"";}catch(e){}}return msg;}
+  function parseRT(msg){var ns=[];if(!msg)return ns;try{var m=msg.match(/<最近出场角色>([\s\S]*?)<\/最近出场角色>/);if(!m)return ns;var ls=m[1].split('\n');for(var i=0;i<ls.length;i++){var l=ls[i].trim();if(!l||!l.startsWith('|')||l.indexOf('---')>=0||(l.indexOf('姓名')>=0&&l.indexOf('出场楼层')>=0))continue;var cs=l.split('|').map(function(s){return s.trim()}).filter(function(s){return s.length>0});if(cs.length>=1){var c=cs[0].replace(/[★●\s\*]/g,'').trim();if(c)ns.push(c);}}}catch(e){}return ns;}
+  function showToast(m){var $t=$('#mvu-toast');$t.text(m).addClass('show');clearTimeout(window._msTT);window._msTT=setTimeout(function(){$t.removeClass('show')},2200);}
+  function fill(t){try{var $i=$('#send_textarea',window.parent.document);if($i.length===0)$i=$('#send_textarea');if($i.length===0){showToast('未找到输入框');return;}var c=$i.val()||'';$i.val(c?(c+' '+t):t);$i[0].dispatchEvent(new Event('input',{bubbles:true}));$i.trigger('focus');showToast('已填入');}catch(e){showToast('填充失败');}}
+
+  /* === 头像管理 === */
+  var _avKey='mvu_npc_avatars';
+  function getAvatars(){try{return JSON.parse(localStorage.getItem(_avKey)||'{}');}catch(e){return {};}}
+  function setAvatar(name,dataUrl){var a=getAvatars();a[name]=dataUrl;localStorage.setItem(_avKey,JSON.stringify(a));}
+  function getInitial(name){if(!name)return '?';var c=name.charAt(0);if(/[\u4e00-\u9fff]/.test(c))return c;return c.toUpperCase();}
+  function avHtml(name,large){var cls=large?'av av-lg':'av';var tl=large?' title="点击更换头像"':'';var avs=getAvatars();var src=avs[name];if(src)return '<div class="'+cls+'"'+tl+' data-av="'+name+'"><img src="'+src+'"></div>';return '<div class="'+cls+'"'+tl+' data-av="'+name+'">'+getInitial(name)+'</div>';}
+  function compressImg(file,cb){var reader=new FileReader();reader.onload=function(e){var img=new Image();img.onload=function(){var max=128;var w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max;}}else{if(h>max){w=w*max/h;h=max;}}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);cb(cv.toDataURL('image/jpeg',0.7));};img.src=e.target.result;};reader.readAsDataURL(file);}
+  function affS(v){if(v<-20)return{n:'敌对',c:'#ff4d79',i:'💢'};if(v<0)return{n:'厌恶',c:'#ff8c42',i:'😒'};if(v<15)return{n:'陌生',c:'#a0a0a0',i:'😐'};if(v<30)return{n:'警惕',c:'#5b9bd5',i:'🤨'};if(v<50)return{n:'熟悉',c:'#3283fa',i:'🙂'};if(v<70)return{n:'信赖',c:'#52c41a',i:'😊'};if(v<85)return{n:'依恋',c:'#eb2f96',i:'🥰'};return{n:'深爱',c:'#ff4d79',i:'💖'};}
+  function obeS(v){if(v<15)return{n:'独立',c:'#a0a0a0',i:'🗽'};if(v<30)return{n:'半顺从',c:'#5b9bd5',i:'🤝'};if(v<50)return{n:'顺从',c:'#3283fa',i:'🙇'};if(v<70)return{n:'依附',c:'#eb2f96',i:'🔗'};if(v<90)return{n:'驯化',c:'#ff4d79',i:'⛓'};return{n:'奴化',c:'#ff1744',i:'🐕'};}
+
+  /* 身体部位颜色工具 */
+  function cupClr(c){if(!c||c==='-'||c==='未测')return '#a0a0a0';var s=String(c).charAt(0).toUpperCase();if(s==='A')return '#5b9bd5';if(s==='B')return '#3283fa';if(s==='C')return '#52c41a';if(s==='D')return '#ff9500';if(s==='E')return '#eb2f96';if(s==='F')return '#ff4d79';return '#ff1744';}
+  function sensGrad(v){if(v<20)return 'linear-gradient(90deg,#5b9bd5,#3283fa)';if(v<50)return 'linear-gradient(90deg,#3283fa,#52c41a)';if(v<80)return 'linear-gradient(90deg,#52c41a,#eb2f96)';return 'linear-gradient(90deg,#eb2f96,#ff1744)';}
+  function descHeat(txt){if(!txt||txt==='-'||txt==='未知')return 'cold';if(/湿|红|肿|松|开|翻|烂|溢|流|淫|骚|媚|荡/.test(txt))return 'hot';if(/润|暖|软|敏|胀|涨|充血/.test(txt))return 'warm';return 'cold';}
+
+  /* === 地图地点图片本地存储（每地点最多5张，base64压缩存localStorage） === */
+  var _mapImgKey='mvu_map_images';
+  function getMapImages(name){try{var all=JSON.parse(localStorage.getItem(_mapImgKey)||'{}');return all[name]||[];}catch(e){return [];}}
+  function setMapImages(name,arr){try{var all=JSON.parse(localStorage.getItem(_mapImgKey)||'{}');all[name]=arr;localStorage.setItem(_mapImgKey,JSON.stringify(all));}catch(e){showToast('图片保存失败（可能已超localStorage配额）');}}
+  function addMapImage(name,dataUrl){var arr=getMapImages(name);if(arr.length>=5){showToast('每个地点最多5张图');return false;}arr.push(dataUrl);setMapImages(name,arr);return true;}
+  function delMapImage(name,idx){var arr=getMapImages(name);if(idx<0||idx>=arr.length)return false;arr.splice(idx,1);setMapImages(name,arr);return true;}
+  function compressMapImg(file,cb){var reader=new FileReader();reader.onload=function(e){var img=new Image();img.onload=function(){var max=900;var w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max;}}else{if(h>max){w=w*max/h;h=max;}}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);cb(cv.toDataURL('image/jpeg',0.78));};img.src=e.target.result;};reader.readAsDataURL(file);}
+
+  /* === 地图地点【内部结构】本地存储（独立于 mm-gallery：每地点独立 5 张结构图 + 积木式文本） === */
+  var _mapStructKey='mvu_map_structures';
+  function _msEsc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function getMapStruct(name){try{var all=JSON.parse(localStorage.getItem(_mapStructKey)||'{}');var d=all[name]||{};return {text:d.text||'',images:d.images||[]};}catch(e){return {text:'',images:[]};}}
+  function setMapStruct(name,data){try{var all=JSON.parse(localStorage.getItem(_mapStructKey)||'{}');all[name]=data;localStorage.setItem(_mapStructKey,JSON.stringify(all));}catch(e){showToast('结构保存失败（localStorage已满）');}}
+  function setMapStructText(name,text){var d=getMapStruct(name);d.text=text;setMapStruct(name,d);}
+  function addMapStructImage(name,dataUrl){var d=getMapStruct(name);if(d.images.length>=5){showToast('每个地点最多5张结构图');return false;}d.images.push(dataUrl);setMapStruct(name,d);return true;}
+  function delMapStructImage(name,idx){var d=getMapStruct(name);if(idx<0||idx>=d.images.length)return false;d.images.splice(idx,1);setMapStruct(name,d);return true;}
+  function parseStructBlocks(text){text=String(text||'').trim();if(!text)return [];var blocks=[];var lines=text.split(/\r?\n/);var cur=null;for(var i=0;i<lines.length;i++){var line=lines[i];var m=line.match(/^##\s*(.+?)\s*$/);if(m){if(cur)blocks.push(cur);cur={title:m[1],body:''};}else{if(!cur)cur={title:'',body:line};else cur.body+=(cur.body?'\n':'')+line;}}if(cur)blocks.push(cur);return blocks.map(function(b){return {title:b.title,body:String(b.body||'').trim()};});}
+
+  /* === 测试用 mock 地图数据：当真实/地图标记/点位<3时注入，用于UI联调，带 _mock 标记 === */
+  function getMockMapPoints(){
+    return {
+      '雨辰别墅':{控制方:'雨辰',描述:'县城新区的两层独栋别墅，米白色瓷砖外墙。带前后院、歪脖子石榴树、生锈秋千架。书房是雨辰的指挥中心，保险柜里锁着账本与现金。',城镇等级:'核心据点',治安:'封闭',经济:'宽裕',区域:'县城·新区',特色:'指挥中心·保险柜·二楼书房',常驻NPC:'王雨萱、柳琪、赵阿姨'},
+      '县实验中学':{控制方:'公立',描述:'四栋苏式教学楼围合操场，红砖外墙剥落，铁艺栏杆生锈。雨辰所在的高一(7)班在三楼靠窗倒数第二排，同桌空缺。',城镇等级:'重点中学',治安:'良好',经济:'公立拨款',区域:'县城·老城区',特色:'高一(7)班·天台·东南角翻墙缺口',常驻NPC:'班主任·林潇潇·刘蕊'},
+      '红磨坊桌球厅':{控制方:'陈曼玲',描述:'老城区一家烟雾缭绕的桌球厅，红色丝绒幕帘和便宜灯泡。陈曼玲是老板娘，雨辰的洗账中转点，二楼是 VIP 包间。',城镇等级:'灰色据点',治安:'较差',经济:'繁荣',区域:'县城·老城区',特色:'12张球桌·二楼VIP·精神小妹聚集',常驻NPC:'陈曼玲·打杂女孩'},
+      '向日葵之家':{控制方:'雨辰',描述:'城西郊区不挂正式牌照的孤儿院。两层水泥小楼带菜园，铁皮屋顶下雨咚咚响。地下室是雨辰的秘密转运站，连廊伪装成柴房。',城镇等级:'秘密据点',治安:'封闭',经济:'雨辰输血',区域:'县城·城西郊区',特色:'地下转运站·连廊·后院菜园',常驻NPC:'柳琪·林子涵·团团·小茉'},
+      '星空网咖':{控制方:'白马',描述:'城南职校片区的网吧，2013 年风格——烟雾、键盘声、廉价电子味。一楼对学生群体，二楼包夜区是雨辰联系外县客户的据点。',城镇等级:'娱乐场所',治安:'较差',经济:'稳定',区域:'县城·城南职校片区',特色:'二楼包夜区·刷学生证打折·情侣机',常驻NPC:'白马·网管小李'},
+      '胖婶米线':{控制方:'胖婶',描述:'老城区最出名的平价米线店，6 元一大碗，老板娘是县城老城区的八卦中心。早晚高峰排队到门口。',城镇等级:'餐饮·街边店',治安:'良好',经济:'薄利多销',区域:'县城·老城区',特色:'八卦中心·学生餐·辣椒油',常驻NPC:'胖婶'},
+      '磨憨口岸':{控制方:'边防',描述:'县城向南 80 公里的乡镇级中缅口岸，每日有定额边民互市。是雨辰跨境放贷与边境集市采购的入口。',城镇等级:'边境通道',治安:'查证严·权重×3',经济:'灰色繁荣',区域:'边境·中缅边境',特色:'免税烟·玉石毛料·跨境蛇头·边防巡查',常驻NPC:'蛇头老鬼·玛丽'},
+      '金三角·勐邦特区':{控制方:'地方军阀与跨国黑帮',描述:'距县城南向 75 公里的三不管地带，四层连体水泥楼+电网围墙+武装站岗。诈骗园区、红灯街区、地下赌场林立，雨辰未来的灰色生态延伸点。',城镇等级:'黑市特区',治安:'极度混乱',经济:'繁荣且畸形',区域:'国外·金三角',特色:'诈骗园区·红灯街区·地下黑市·人口贩卖',常驻NPC:'袁老大'}
+    };
+  }
+  function injectMockIfSparse(mk){
+    var realKeys=Object.keys(mk||{});
+    if(realKeys.length>=3)return {data:mk,mocked:false};
+    var merged={};var mock=getMockMapPoints();
+    Object.keys(mock).forEach(function(k){merged[k]=$.extend({},mock[k],{_mock:true});});
+    realKeys.forEach(function(k){merged[k]=$.extend({},mk[k]);delete merged[k]._mock;});
+    return {data:merged,mocked:true};
+  }
+
+  /* 地点反推 */
+  function inferLoc(detail,curMinor,curMajor){
+    var lm=curMinor,lj=curMajor;
+    if(detail&&detail!=='-'){
+      if(!lj){if(/边境|口岸|磨憨|磨丁|缅甸|缅北|老挝|越南|泰国|柬埔寨|美索|跨境/.test(detail))lj='边境';else if(/曼谷|河内|金边|波贝|金三角|清迈|仰光|清孔/.test(detail))lj='国外';else lj='县城';}
+      if(!lm&&lj==='县城'){if(/别墅|院子|卧室|书房|客厅|厨房|后院|秋千|石榴|菜地|主卧|儿童房|储物间|客卧/.test(detail))lm='新区';else if(/职校|飞速|星空|钱柜|夜上海|金色年华|欢乐时光|幸福溜冰|红星录|蓝天网吧/.test(detail))lm='城南·职校片区';else if(/孤儿院|向日葵|农机/.test(detail))lm='城西郊区';else if(/汽车站|出租车总站/.test(detail))lm='交通枢纽';else if(/老城|实验中学|红磨坊|避风塘|CoCo|胖婶|老李|红旗|美玲|芬芳|韩淑梅|人民广场|农贸|县医院|夜市|老街/.test(detail))lm='老城区';}
+      else if(!lm&&lj==='边境'){if(/磨憨|缅甸|缅北|中缅/.test(detail))lm='中缅边境';else if(/磨丁|老挝/.test(detail))lm='中老边境';else if(/越南|河内/.test(detail))lm='中越边境';else if(/美索|清孔|泰国/.test(detail))lm='泰缅边境';else if(/口岸|边境/.test(detail))lm='边境贸易区';}
+      else if(!lm&&lj==='国外'){if(/波贝|金边|柬埔寨/.test(detail))lm='柬埔寨';else if(/曼谷|清迈|泰国/.test(detail))lm='泰国';else if(/河内|越南/.test(detail))lm='越南';else if(/金三角/.test(detail))lm='金三角';}
+    }
+    return{minor:lm||'',major:lj||''};
+  }
+
+  /* === 核心渲染 === */
+  function r(){
+    var all=getAllVariables();
+    /* === 多源兜底读取（兼容 stat_data / mvu.stat_data / 顶层 三种数据布局） === */
+    var d={};var _src='none';
+    var _cands=[['stat_data',_.get(all,'stat_data')],['mvu.stat_data',_.get(all,'mvu.stat_data')],['mvu',_.get(all,'mvu')],['root',all]];
+    for(var _ci=0;_ci<_cands.length;_ci++){var _ck=_cands[_ci][0],_cv=_cands[_ci][1];if(_cv&&typeof _cv==='object'&&(_cv['世界']||_cv['NPC存档']||_cv['user'])){d=_cv;_src=_ck;break;}}
+    window._ms=window._ms||{};window._ms._dataSrc=_src;
+    /* === 数据源缺失诊断面板 === */
+    if(_src==='none'){
+      var topKeys=[];try{topKeys=Object.keys(all||{});}catch(e){}
+      var probe=[];_cands.forEach(function(c){var k=c[0],v=c[1];var s='(undefined)';if(v===null)s='(null)';else if(typeof v!=='object')s='('+typeof v+')';else{var ks=Object.keys(v);s=ks.length?'['+ks.slice(0,8).join(',')+(ks.length>8?',…+'+(ks.length-8):'')+']':'(空对象)';}probe.push('<div style="padding:3px 0"><code style="background:rgba(0,0,0,0.35);padding:1px 6px;border-radius:4px;color:#FF9500">'+k+'</code> → '+s+'</div>');});
+      var diag='<div style="padding:16px 18px;color:var(--t1);font-size:12px;line-height:1.7">';
+      diag+='<div style="font-size:15px;font-weight:700;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:8px"><span>⚠️</span><span>状态栏数据源未就绪</span></div>';
+      diag+='<div style="background:rgba(255,59,48,0.06);border-left:3px solid var(--red);padding:10px 12px;border-radius:6px;margin-bottom:12px"><b>探测结果：</b>四个数据源候选都没有同时找到「世界」「NPC存档」「user」中任意一个根字段。</div>';
+      diag+='<div style="margin-bottom:6px"><b>📦 getAllVariables() 顶层键：</b></div>';
+      diag+='<div style="background:rgba(0,0,0,0.25);padding:8px 12px;border-radius:6px;margin-bottom:12px;font-family:monospace;font-size:11px;color:'+(topKeys.length?'var(--t1)':'var(--red)')+'">'+(topKeys.length?topKeys.join(', '):'(空对象 — MVU 框架未注入任何变量)')+'</div>';
+      diag+='<div style="margin-bottom:6px"><b>🔍 四源探测明细：</b></div>';
+      diag+='<div style="background:rgba(0,0,0,0.25);padding:8px 12px;border-radius:6px;margin-bottom:12px;font-family:monospace;font-size:11px">'+probe.join('')+'</div>';
+      diag+='<div style="margin-bottom:6px"><b>🛠 常见原因 & 修复路径：</b></div>';
+      diag+='<div style="background:rgba(255,149,0,0.06);border-left:3px solid var(--orange);padding:10px 12px;border-radius:6px"><div style="margin:3px 0">① 世界书的「【AI注入】初始数据文件」条目<b>未启用</b> → 在世界书面板把它打开</div><div style="margin:3px 0">② 角色卡<b>未绑定</b>该世界书 → 检查角色卡 → 高级定义 → 角色书</div><div style="margin:3px 0">③ 初始数据文件<b>不含 [initvar] 段落</b>或 YAML 解析失败 → 检查条目内容首尾是否有 [initvar]/[/initvar] 包裹</div><div style="margin:3px 0">④ MVU 框架<b>仍在初始化</b> → 等待几秒后让 AI 重发一次</div><div style="margin:3px 0">⑤ 酒馆助手扩展<b>未启用</b>或版本过旧 → 检查 SillyTavern 扩展面板</div></div>';
+      diag+='</div>';
+      $('#mvu-root').find('.m-body').html(diag);
+      $('#glance').html('<div class="gc" style="color:var(--red);border-color:rgba(255,59,48,0.4);background:rgba(255,59,48,0.08)">⚠️ <span class="v">数据源未就绪</span></div>').show();
+      $('#s-date').text('—');$('#s-time').text('—');$('#s-weather').text('🌤 —');$('#s-loc').text('📍 数据未就绪');$('#s-money').text('—');
+      return;
+    }
+    var w=_.get(d,'世界',{});var u=_.get(d,'user',{});var arc=_.get(d,'NPC存档',{});var ptr=_.get(w,'当前互动对象','');
+    var time=_.get(w,'当前时间','--:--');var date=_.get(w,'当前日期','');
+    var weather=_.get(w,'当前天气','-');var loc=_.get(w,'当前详细地点','-');
+    var locM=_.get(w,'当前次要地区','');var locJ=_.get(w,'当前主要地区','');
+    var inf=inferLoc(loc,locM,locJ);locM=locM||inf.minor;locJ=locJ||inf.major;
+    var wealth=Number(_.get(u,'财富',0))||0;
+    var wk=['日','一','二','三','四','五','六'];var dp=date.replace(/年|月/g,'-').replace(/日/,'').split('-');var wd='';try{wd='周'+wk[new Date(parseInt(dp[0])||2013,(parseInt(dp[1])||1)-1,parseInt(dp[2])||1,12).getDay()];}catch(e){}
+    $('#s-date').text('📅 '+date+(wd?' '+wd:''));
+    $('#s-time').text('🕐 '+time);
+    $('#s-weather').text('🌤 '+weather);
+    $('#s-loc').html('📍 '+(locM?'<span style="color:var(--t2)">'+locM+' › </span>':'')+'<span style="color:var(--orange)">'+loc+'</span>');
+    $('#s-money').text(fm(wealth));
+    var pa=ptr?Number(_.get(arc,[ptr,'好感度'],0))||0:0;
+    var po=ptr?Number(_.get(arc,[ptr,'服从值'],0))||0:0;
+    var elapsed=_.get(w,'经过的时间','');
+    var gl='';
+    if(elapsed)gl+='<div class="gc">⏱ <span class="v">'+elapsed+'</span></div>';
+    if(ptr)gl+='<div class="gc">🎭 <span class="v">'+ptr+'</span> 好<span style="color:var(--pink);font-weight:600">'+pa+'</span> 从<span style="color:var(--blue);font-weight:600">'+po+'</span></div>';
+    if(gl){$('#glance').html(gl).show();}else{$('#glance').hide();}
+
+    rTop(w,u);rNpc(arc,ptr);rEco(u,d);rShop(d,u,d);rFac(d,arc,u);rMap(d);
+    rTabCounts(d,arc);
+  }
+
+  /* === 顶部：仅内心想法 === */
+  function rTop(w,u){
+    var thought=_.get(u,'内心想法','...');
+    $('#top-body').html('<div class="top-thought"><span>💭</span><span>'+thought+'</span></div>');
+  }
+
+  function rNpc(arc,ptr){
+    var msg=getLastAI();var tn=parseRT(msg);var ons=tn.filter(function(n){return arc[n]});
+    var rq=window._ms.recentNpcs||[];ons.forEach(function(n){var i=rq.indexOf(n);if(i>=0)rq.splice(i,1);rq.unshift(n);});if(ptr){var ip=rq.indexOf(ptr);if(ip>=0)rq.splice(ip,1);rq.unshift(ptr);}window._ms.recentNpcs=rq.slice(0,15);
+    var names=[];if(ptr&&arc[ptr])names.push(ptr);ons.forEach(function(n){if(names.indexOf(n)<0)names.push(n)});rq.forEach(function(n){if(names.indexOf(n)<0&&arc[n])names.push(n)});Object.keys(arc).forEach(function(n){if(names.indexOf(n)<0)names.push(n)});
+    if(!window._ms.activeNpc||!arc[window._ms.activeNpc])window._ms.activeNpc=ptr||(names.length?names[0]:null);
+    var ph='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:0 2px"><span style="font-size:10px;color:var(--t2);font-weight:600;letter-spacing:0.5px">🔥 最近互动</span><span style="font-size:10px;color:var(--t2);opacity:0.6">'+Math.min(names.length,5)+' / '+names.length+'人</span></div><div class="np">';names.slice(0,5).forEach(function(n){var ic=(n===ptr);var io=ons.indexOf(n)>=0||ic;var ia=(n===window._ms.activeNpc);var cls='npi'+(ia?' on':'')+(io?' live':' dim');var pf=ic?'★ ':(io?'● ':'');ph+='<div class="'+cls+'" data-nn="'+n+'">'+avHtml(n)+pf+n+'</div>';});ph+='</div>';
+    var top5=names.slice(0,5);var rest=names.slice(5);var selH='<select id="npc-select"><option value="">── 查看全部（'+names.length+'人）──</option>';selH+='<optgroup label="🔥 最近互动">';top5.forEach(function(n){var ic=(n===ptr);var io=ons.indexOf(n)>=0||ic;var sel=(n===window._ms.activeNpc)?' selected':'';var pf=ic?'★ ':(io?'● ':'');selH+='<option value="'+n+'"'+sel+'>'+pf+n+'</option>';});selH+='</optgroup>';if(rest.length>0){selH+='<optgroup label="📋 其他角色（'+rest.length+'人）">';rest.forEach(function(n){var sel=(n===window._ms.activeNpc)?' selected':'';selH+='<option value="'+n+'"'+sel+'>'+n+'</option>';});selH+='</optgroup>';}selH+='</select>';
+    $('#npc-list').html(ph+selH);
+    $('#npc-cnt').text(names.length+'人');
+    rND(arc,window._ms.activeNpc,ptr);
+  }
+
+  function rND(arc,sel,ptr){
+    if(!sel||!arc[sel]){$('#nd').html('<div style="color:var(--t2);text-align:center;padding:20px;font-size:13px">选择角色查看详情</div>');return;}
+    var n=arc[sel];var p=function(k,d){return _.get(n,k,d===undefined?'':d)};var pn=function(k,d){return Number(p(k,d===undefined?0:d))||0};
+    var af=pn('好感度',0);var ob=pn('服从值',0);var ic=(sel===ptr);
+    var aS=affS(af);var oS=obeS(ob);var aPct=(af+100)/2;var oPct=_.clamp(ob,0,100);
+
+    /* 头部 */
+    var h='<div style="padding:12px 14px;background:linear-gradient(135deg,'+aS.c+'20,'+oS.c+'10);border-radius:var(--rs);margin-bottom:8px">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">'+avHtml(sel,true)+'<div>';
+    h+='<span style="font-size:17px;font-weight:700">'+sel+'</span>';
+    if(ic)h+=' <span class="bp-live" style="font-size:10px;padding:2px 8px;background:var(--pink);color:#fff;border-radius:999px;font-weight:600">● 互动中</span>';
+    h+='<div style="font-size:11px;color:var(--t2);margin-top:3px">'+p('性别','')+' · '+p('年龄','?')+'岁 · '+p('职业','-')+'</div></div></div>';
+    h+='<div style="font-size:11px;color:var(--t1);text-align:right;max-width:48%;padding:4px 8px;background:rgba(0,0,0,0.25);border-radius:6px">'+p('状态','-')+'</div></div>';
+
+    /* 好感服从双轴 */
+    h+='<div style="margin-top:10px">';
+    h+='<div class="pw"><div class="pl"><span>'+aS.i+' 好感</span><span style="color:'+aS.c+';font-weight:700">'+aS.n+' · '+af+'</span></div><div class="pt"><div class="pf" style="width:'+aPct+'%;background:'+aS.c+'"></div></div></div>';
+    h+='<div class="pw"><div class="pl"><span>'+oS.i+' 服从</span><span style="color:'+oS.c+';font-weight:700">'+oS.n+' · '+ob+'</span></div><div class="pt"><div class="pf" style="width:'+oPct+'%;background:'+oS.c+'"></div></div></div>';
+
+    /* 沙漏指数 + BMI + 掌握度 */
+    var bust=pn('胸围',0);var waist=pn('腰围',0);var hip=pn('臀围',0);var ht=pn('身高',0);var wt=pn('体重',0);var cup=p('罩杯','-');
+    var hgScore=0,hgLv='',hgC='#a0a0a0';
+    if(bust>0&&waist>0&&hip>0){hgScore=(bust-waist)+(hip-waist);if(hgScore<20){hgLv='扁平';hgC='#a0a0a0';}else if(hgScore<35){hgLv='匀称';hgC='#5b9bd5';}else if(hgScore<50){hgLv='丰腴';hgC='#52c41a';}else if(hgScore<65){hgLv='极致沙漏';hgC='#eb2f96';}else{hgLv='尤物';hgC='#ff4d79';}}
+    var bmi='-',bmiTag='',bmiC='var(--green)';
+    if(ht>0&&wt>0){var bv=wt/Math.pow(ht/100,2);bmi=bv.toFixed(1);if(bv<18.5){bmiTag='偏瘦';bmiC='var(--orange)';}else if(bv<24){bmiTag='标准';bmiC='var(--green)';}else if(bv<28){bmiTag='微丰';bmiC='var(--orange)';}else{bmiTag='丰腴';bmiC='var(--pink)';}}
+
+    var lnN=pn('借款',0);var preg=p('怀孕状态','未孕');var hasPr=preg&&preg!=='未孕'&&preg!=='-';
+    var tgs=p('调教标签',[]);if(!Array.isArray(tgs))tgs=[];
+    var gripS=0;gripS+=Math.max(0,af)*0.2;gripS+=ob*0.4;if(lnN>0)gripS+=20;if(hasPr&&preg!=='可能受孕')gripS+=30;else if(preg==='可能受孕')gripS+=10;gripS+=tgs.length*3;gripS=_.clamp(Math.round(gripS),0,100);
+    var gripLv,gripC,gripI;if(gripS<15){gripLv='陌路';gripC='#a0a0a0';gripI='👤';}else if(gripS<30){gripLv='接触';gripC='#5b9bd5';gripI='🤝';}else if(gripS<50){gripLv='牵线';gripC='#3283fa';gripI='🪢';}else if(gripS<70){gripLv='掌控';gripC='#ff8c42';gripI='🪝';}else if(gripS<90){gripLv='彻底沦陷';gripC='#eb2f96';gripI='⛓';}else{gripLv='私有物';gripC='#ff1744';gripI='🐕';}
+
+
+
+    /* 徽章 */
+    var wlN=pn('财富',0);var sperm=pn('体内精子量',0);
+    h+='<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">';
+    if(hasPr)h+='<span class="pill" style="background:rgba(255,77,121,0.22);color:var(--pink)">🤰 '+preg+'</span>';
+    if(sperm>0)h+='<span class="pill" style="background:rgba(235,47,150,0.18);color:#eb2f96">💧 '+sperm+'ml</span>';
+    tgs.slice(0,3).forEach(function(t){h+='<span class="pill" style="background:rgba(255,77,121,0.12);color:var(--pink)">🏷 '+t+'</span>'});
+    h+='</div></div>';
+
+    /* 财务与代理紧凑卡（紧贴姓名头部下方，合并持有/欠款/代理人状态） */
+    var agR=p('代理人身份','无');var isAg=agR&&agR!=='无'&&agR!=='-';
+    if(wlN>0||lnN>0||isAg){
+      h+='<div style="margin-top:8px;padding:8px 12px;background:linear-gradient(135deg,rgba(52,199,89,0.10),rgba(50,131,250,0.06));border:1px solid rgba(52,199,89,0.18);border-radius:10px">';
+      h+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="font-size:11px;font-weight:600;color:var(--green)">💰 财务与代理</span>';
+      if(isAg)h+='<span class="pill" style="background:rgba(50,131,250,0.18);color:var(--blue);font-size:10px;padding:1px 6px">'+agR+'</span>';
+      h+='</div>';
+      h+='<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px">';
+      if(wlN>0)h+='<div style="flex:1;min-width:88px;padding:5px 8px;background:rgba(52,199,89,0.14);border-radius:6px"><div style="font-size:10px;color:var(--t2);margin-bottom:1px">💰 持有</div><div style="color:var(--green);font-weight:700">'+fm(wlN)+'</div></div>';
+      if(lnN>0)h+='<div style="flex:1;min-width:88px;padding:5px 8px;background:rgba(255,149,0,0.14);border-radius:6px"><div style="font-size:10px;color:var(--t2);margin-bottom:1px">📄 欠雨辰</div><div style="color:var(--orange);font-weight:700">'+fm(lnN)+'</div></div>';
+      h+='</div>';
+      if(isAg){
+        h+='<div style="margin-top:6px;padding:6px 8px;background:rgba(0,0,0,0.18);border-radius:6px;border-left:2px solid var(--blue)">';
+        h+='<div style="font-size:11px;color:var(--t1)">分润 <span style="color:var(--orange);font-weight:600">'+pn('分润比例',0)+'%</span> · 上交 <span style="color:var(--green);font-weight:600">'+fm(pn('本月上交',0))+'</span> · 自留 <span style="color:var(--orange);font-weight:600">'+fm(pn('本月分润',0))+'</span></div>';
+        h+='<div style="font-size:11px;color:var(--t2);margin-top:2px">业绩：'+p('代理人业绩','-')+'</div>';
+        h+='</div>';
+      }
+      h+='</div>';
+    }
+
+    /* 当前外貌描写（位于当下动态上方） */
+    var appDesc=p('当前外貌描写','');
+    if(appDesc){h+='<div style="margin-top:10px;padding:8px 12px;background:rgba(0,0,0,0.12);border-radius:8px;border-left:3px solid rgba(255,255,255,0.15);font-size:12px;color:#D1D5DB;line-height:1.55"><div style="display:flex;align-items:center;gap:4px;margin-bottom:4px"><span style="font-size:11px;color:var(--t2);font-weight:600">👁 外貌速写</span></div><div>'+appDesc+'</div></div>';}
+
+    /* 即时身姿（口/面/腹/腿/足 五部位实时描写，仅在有内容时显示） */
+    var poseList=[['👄','口部',p('口部','')],['😊','面部',p('面部','')],['🫃','腹部',p('腹部','')],['🦵','腿部',p('腿部','')],['👣','足部',p('足部','')]];
+    var poseShown=poseList.filter(function(f){return f[2]&&f[2]!=='-'&&f[2]!=='未知'&&f[2]!=='无'});
+    if(poseShown.length>0){
+      h+='<div style="margin-top:8px;padding:8px 12px;background:rgba(0,0,0,0.12);border-radius:8px;border-left:3px solid var(--pink);font-size:11px"><div style="font-size:11px;color:var(--pink);font-weight:600;margin-bottom:6px">💃 即时身姿（'+poseShown.length+'/5）</div>';
+      poseShown.forEach(function(f){
+        h+='<div style="margin-bottom:4px;line-height:1.55;font-size:12px"><span style="color:var(--t2);font-weight:600">'+f[0]+' '+f[1]+'：</span><span style="color:var(--t1)">'+f[2]+'</span></div>';
+      });
+      h+='</div>';
+    }
+
+    /* === 双栏布局开始 ===
+       左栏：当下动态 + 情报面板 + 身材体征
+       右栏：性器档案 + 敏感开发 + 孕育与调教 + 调教训练档案 */
+    h+='<div class="nd-split"><div class="nd-col-l">';
+
+    /* 当下动态（常驻不折叠） */
+    h+='<div style="border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden"><div style="padding:8px 12px;font-size:12px;font-weight:600;color:var(--pink);background:rgba(0,0,0,0.12);border-bottom:1px solid var(--bd)">📋 当下动态</div><div style="padding:10px 14px"><div class="kv"><div class="k">📍 位置</div><div class="v">'+p('地点','-')+'</div><div class="k">🚶 行动</div><div class="v">'+p('行动','-')+'</div><div class="k">👗 穿搭</div><div class="v">'+p('穿搭','-')+'</div><div class="k">🤝 关系</div><div class="v">'+p('目前关系','-')+'</div>'+(p('关系阶段','')!==''?'<div class="k">📈 阶段</div><div class="v">'+p('关系阶段','')+'</div>':'')+'</div><div class="tb" style="margin-top:8px"><span>💭</span><span>'+p('内心想法','...')+'</span></div></div></div>';
+
+    /* L2: 情报 */
+    function hasI(s){return s&&s!=='-'&&s!=='未知'&&s!==''}
+    var il=[['🎯','爱好',p('爱好','-')],['✨','梦想',p('梦想','-')],['💋','癖好',p('癖好','-')],['🔥','渴望',p('性渴望','-')],['⚠️','弱点',p('弱点','-')],['😰','恐惧',p('恐惧','-')],['⛔','雷点',p('雷点','-')],['🔒','秘密',p('秘密','-')]].filter(function(i){return hasI(i[2])});
+    if(il.length>0){var o2i=!!window._ms.openL2['nd-intel'];h+='<div class="l2'+(o2i?' on':'')+'" data-l2="nd-intel"><div class="l2h" data-tl2="nd-intel">🕵️ 情报面板（'+il.length+'条）<span class="ar">›</span></div><div class="l2b"><div class="kv">';il.forEach(function(i){h+='<div class="k">'+i[0]+' '+i[1]+'</div><div class="v">'+i[2]+'</div>';});h+='</div></div></div>';}
+
+    /* L2: 身材体征（仅体征概览+沙漏BMI掌控；性器/敏感/孕育/调教 已拆到右栏） */
+    h+='<div style="margin-top:8px;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden"><div style="padding:8px 12px;font-size:12px;font-weight:600;color:var(--pink);background:rgba(0,0,0,0.12);border-bottom:1px solid var(--bd)">📐 身材体征</div><div style="padding:10px 14px">';
+
+    /* 体征概览 */
+    h+='<div class="sr"><div class="sb"><div class="k">身高</div><div class="v">'+(ht>0?ht+'cm':'-')+'</div></div><div class="sb"><div class="k">体重</div><div class="v">'+(wt>0?wt+'kg':'-')+'</div></div><div class="sb"><div class="k">罩杯</div><div class="v" style="color:'+cupClr(cup)+'">'+cup+'</div></div><div class="sb"><div class="k">三围</div><div class="v">'+bust+'/'+waist+'/'+hip+'</div></div></div>';
+
+    /* 沙漏·BMI·掌控度 */
+    h+='<div class="sr" style="margin-top:8px"><div class="sb" style="text-align:center"><div class="k">⏳ 沙漏</div><div class="v" style="color:'+hgC+'">'+hgScore+' '+hgLv+'</div></div><div class="sb" style="text-align:center"><div class="k">📊 BMI</div><div class="v" style="color:'+bmiC+'">'+bmi+(bmiTag?' '+bmiTag:'')+'</div></div><div class="sb" style="text-align:center"><div class="k">'+gripI+' 掌控</div><div class="v" style="color:'+gripC+'">'+gripS+'/100 '+gripLv+'</div></div></div>';
+
+    h+='</div></div>'; /* 关闭身材体征卡片 */
+    h+='</div><div class="nd-col-r">'; /* 关闭左栏，开启右栏 */
+
+    /* L3: 性器档案（右栏首项，常驻展开） */
+    h+='<div style="border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden"><div style="padding:8px 12px;font-size:12px;font-weight:600;color:var(--pink);background:rgba(0,0,0,0.12);border-bottom:1px solid var(--bd)">🔞 性器档案</div><div style="padding:10px 14px">';
+
+    /* 胸部信息卡 */
+    var breastDesc=p('胸部','-');var areola=p('乳晕','-');var nipLen=pn('乳头长度',0);var milk=p('乳汁状态','无');
+    h+='<div class="bcard" style="display:flex;gap:12px;align-items:stretch">';
+    h+='<div style="flex-shrink:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:'+cupClr(cup)+'18;border-radius:12px;border:2px solid '+cupClr(cup)+'40"><span style="font-size:26px;font-weight:800;color:'+cupClr(cup)+'">'+cup+'</span></div>';
+    h+='<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px"><div style="font-size:12px">胸围 <span style="color:var(--pink);font-weight:700">'+bust+'cm</span> · 乳头 <span style="color:#eb2f96;font-weight:700">'+nipLen+'cm</span></div>';
+    if(milk&&milk!=='无')h+='<div style="font-size:11px;color:#eb2f96;font-weight:600">🥛 乳汁：'+milk+'</div>';
+    else h+='<div style="font-size:11px;color:var(--t2)">乳汁：无</div>';
+    h+='</div></div>';
+    if(breastDesc&&breastDesc!=='-'&&breastDesc!=='未知')h+='<div class="bdesc '+descHeat(breastDesc)+'">'+breastDesc+'</div>';
+    if(areola&&areola!=='-'&&areola!=='未知')h+='<div class="bdesc warm" style="margin-top:6px"><span style="font-size:11px;color:#eb2f96;font-weight:600">🌸 乳晕：</span>'+areola+'</div>';
+
+    /* 阴户 */
+    var vulvaShape=p('阴户形状','-');var vulvaIn=p('阴户内部','-');var clit=p('阴蒂','-');
+    h+='<div class="bcard bcard-l" style="margin-top:8px"><div style="font-size:11px;color:var(--pink);font-weight:600;margin-bottom:4px">🌸 阴户</div>';
+    h+='<div style="font-size:12px"><span style="color:var(--t2)">外观：</span><span style="color:var(--t1)">'+vulvaShape+'</span></div>';
+    h+='<div style="font-size:12px;margin-top:2px"><span style="color:var(--t2)">内部：</span><span style="color:var(--t1)">'+vulvaIn+'</span></div>';
+    if(clit&&clit!=='-'&&clit!=='未知')h+='<div style="font-size:12px;margin-top:2px"><span style="color:var(--t2)">阴蒂：</span><span style="color:var(--t1)">'+clit+'</span></div>';
+    h+='</div>';
+
+    /* 小穴 */
+    var xiaoxue=p('小穴','-');
+    if(xiaoxue&&xiaoxue!=='-'&&xiaoxue!=='未知'){h+='<div class="bdesc '+descHeat(xiaoxue)+'" style="margin-top:6px"><span style="font-size:11px;color:var(--pink);font-weight:600">💗 小穴状态：</span>'+xiaoxue+'</div>';}
+
+    /* 阴道深度仪表 */
+    var vLen=pn('阴道长度',0);var vDesc=p('阴道','-');var vPct=_.clamp(vLen/18*100,0,100);
+    h+='<div class="bcard" style="margin-top:8px"><div style="font-size:11px;color:var(--pink);font-weight:600;margin-bottom:6px">🕳️ 阴道</div>';
+    h+='<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:3px"><span>深度</span><span style="color:var(--pink);font-weight:700">'+vLen+'cm</span></div>';
+    h+='<div class="bbar"><div class="bbar-f" style="width:'+vPct+'%;background:linear-gradient(90deg,#ff9ec4,#ff4d79,#ff1744)"></div><div class="bbar-mark" style="left:44%"></div><div class="bbar-mark" style="left:72%"></div></div>';
+    h+='<div class="btick"><span>浅</span><span>正常</span><span>深</span><span>极深</span></div>';
+    if(vDesc&&vDesc!=='-'&&vDesc!=='未知')h+='<div style="font-size:11px;color:var(--t1);margin-top:6px;padding:6px 8px;background:rgba(0,0,0,0.12);border-radius:6px;border-left:2px solid var(--pink);line-height:1.5">'+vDesc+'</div>';
+    h+='</div>';
+
+    /* 肛门 */
+    var analDesc=p('肛门','-');var analShape=p('肛门形状','-');var analW=pn('肛门宽度',1);var analL=pn('肛门松弛度',0);
+    var analWPct=_.clamp(analW/5*100,0,100);var analLPct=_.clamp(analL,0,100);
+    h+='<div class="bcard" style="margin-top:8px"><div style="font-size:11px;color:var(--orange);font-weight:600;margin-bottom:6px">🍑 肛门</div>';
+    h+='<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:3px"><span>宽度</span><span style="color:var(--orange);font-weight:700">'+analW+'cm</span></div>';
+    h+='<div class="bbar"><div class="bbar-f" style="width:'+analWPct+'%;background:linear-gradient(90deg,#34c759,#ff9500,#ff3b30)"></div></div>';
+    h+='<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin:6px 0 3px"><span>松弛度</span><span style="color:var(--orange);font-weight:700">'+analL+'/100</span></div>';
+    h+='<div class="bbar"><div class="bbar-f" style="width:'+analLPct+'%;background:linear-gradient(90deg,#34c759,#ff9500,#ff3b30)"></div></div>';
+    h+='<div class="btick"><span>紧致</span><span>松弛</span><span>开合</span></div>';
+    h+='<div style="font-size:11px;color:var(--t2);margin-top:4px">形状：<span style="color:var(--t1)">'+analShape+'</span></div>';
+    if(analDesc&&analDesc!=='-'&&analDesc!=='未知')h+='<div style="font-size:11px;color:var(--t1);margin-top:4px;padding:6px 8px;background:rgba(0,0,0,0.12);border-radius:6px;border-left:2px solid var(--orange);line-height:1.5">'+analDesc+'</div>';
+    h+='</div>';
+
+    /* 子宫 */
+    var womb=p('子宫','-');
+    if(womb&&womb!=='-'&&womb!=='未知'){h+='<div class="bcard bcard-l" style="margin-top:8px"><div style="font-size:11px;color:var(--pink);font-weight:600;margin-bottom:4px">🫄 子宫</div><div style="font-size:12px;color:var(--t1);line-height:1.5">'+womb+'</div></div>';}
+
+    /* 口腔 */
+    var mouth=p('口腔','-');
+    if(mouth&&mouth!=='-'&&mouth!=='未知'){h+='<div class="bdesc warm" style="margin-top:6px"><span style="font-size:11px;color:#eb2f96;font-weight:600">👄 口腔：</span>'+mouth+'</div>';}
+
+    /* 体表标记 */
+    var marks=p('体表标记','无');
+    if(marks&&marks!=='无'&&marks!=='-'){h+='<div class="bdesc hot" style="margin-top:6px"><span style="font-size:11px;color:var(--red);font-weight:600">🩸 体表标记：</span>'+marks+'</div>';}
+
+    /* 阳具 */
+    var dick=p('阳具','无');
+    if(dick&&dick!=='无'&&dick!=='-')h+='<div class="bcard" style="margin-top:8px"><div style="font-size:11px;color:var(--blue);font-weight:600;margin-bottom:4px">🍆 阳具</div><div style="font-size:12px;color:var(--t1)">'+dick+'</div></div>';
+
+    h+='</div></div>'; /* 关闭性器档案 */
+
+    /* L3: 敏感开发（常驻展开，每个部位下方挂当前文字描述） */
+    var sns=[['🔴 乳头',pn('敏感度_乳头',0),p('敏感描写_乳头','')],['💎 阴蒂',pn('敏感度_阴蒂',0),p('敏感描写_阴蒂','')],['🍑 后穴',pn('敏感度_后穴',0),p('敏感描写_后穴','')],['💠 深处',pn('敏感度_深处',0),p('敏感描写_深处','')]];
+    var snH='';sns.forEach(function(s){var v=_.clamp(s[1],0,100);var label='冷淡';var lc='var(--t2)';if(v>=80){label='淫乱';lc='#ff1744';}else if(v>=50){label='敏感';lc='#eb2f96';}else if(v>=20){label='苏醒';lc='#52c41a';}
+    snH+='<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">'+s[0]+'</span><span style="font-weight:700;color:'+lc+'">'+v+'/100 '+label+'</span></div><div class="bbar" style="height:8px"><div class="bbar-f" style="width:'+v+'%;background:'+sensGrad(v)+'"></div><div class="bbar-mark" style="left:20%"></div><div class="bbar-mark" style="left:50%"></div><div class="bbar-mark" style="left:80%"></div></div>';
+    if(s[2]&&s[2]!=='-'&&s[2]!=='未知'&&s[2]!=='无')snH+='<div style="font-size:11px;color:var(--t1);margin-top:5px;padding:5px 8px;background:rgba(0,0,0,0.14);border-radius:6px;border-left:2px solid '+lc+';line-height:1.55">'+s[2]+'</div>';
+    snH+='</div>';});
+    h+='<div style="margin-top:4px;border:1px dashed rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div style="padding:8px 12px;font-size:12px;font-weight:600;color:var(--pink)">💗 敏感开发</div><div style="padding:8px 12px">'+snH;
+    h+='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px">';
+    h+='<div class="sb" style="text-align:center"><div class="k">🌊 阴道高潮</div><div class="v p">'+pn('高潮次数_阴道',0)+'<span style="font-size:11px;color:var(--t2)"> 次</span></div></div>';
+    h+='<div class="sb" style="text-align:center"><div class="k">🍑 后穴高潮</div><div class="v p">'+pn('高潮次数_后穴',0)+'<span style="font-size:11px;color:var(--t2)"> 次</span></div></div>';
+    h+='<div class="sb" style="text-align:center"><div class="k">🔴 乳头高潮</div><div class="v p">'+pn('高潮次数_乳头',0)+'<span style="font-size:11px;color:var(--t2)"> 次</span></div></div>';
+    h+='<div class="sb" style="text-align:center"><div class="k">⏱️ 累计性交</div><div class="v">'+pn('累计性交时长_分钟',0)+'<span style="font-size:11px;color:var(--t2)"> 分</span></div></div></div>';
+
+    /* 最近性行为 */
+    var lastSex=p('最近性行为','无');
+    if(lastSex&&lastSex!=='无'&&lastSex!=='-')h+='<div class="bdesc warm" style="margin-top:8px"><span style="font-size:11px;font-weight:600">🔥 最近：</span>'+lastSex+'</div>';
+    h+='</div></div>';
+
+    /* L3: 孕育与调教（常驻展开） */
+    h+='<div style="margin-top:4px;border:1px dashed rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div style="padding:8px 12px;font-size:12px;font-weight:600;color:var(--pink)">🤰 孕育与调教</div><div style="padding:8px 12px">';
+    var spPct=_.clamp(sperm/100*100,0,100);var spDesc=sperm===0?'体内无精液':sperm<30?'少量残留':sperm<60?'明显蓄积':'大量灌注';
+    h+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">';
+    h+='<div class="lmeter"><div class="lmeter-f" style="height:'+spPct+'%"></div></div>';
+    h+='<div><div style="font-size:20px;font-weight:800;color:'+(sperm>0?'#eb2f96':'var(--t2)')+'">'+sperm+'<span style="font-size:12px;font-weight:400">ml</span></div><div style="font-size:10px;color:var(--t2)">'+spDesc+'</div></div></div>';
+    var pregPct=0;if(preg.indexOf('早期')>=0)pregPct=20;else if(preg.indexOf('中期')>=0)pregPct=55;else if(preg.indexOf('晚期')>=0)pregPct=85;else if(preg.indexOf('待产')>=0)pregPct=98;else if(preg.indexOf('哺乳')>=0)pregPct=100;else if(preg.indexOf('可能')>=0)pregPct=8;
+    if(hasPr){
+      h+='<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-bottom:4px"><span>🤰 孕程</span><span style="color:var(--pink);font-weight:700">'+preg+'</span></div>';
+      h+='<div class="bbar" style="height:10px"><div class="bbar-f" style="width:'+pregPct+'%;background:linear-gradient(90deg,#ff9ec4,#ff4d79,#ff1744)"></div></div></div>';
+    }else{
+      h+='<div style="font-size:12px;color:var(--t2);margin-bottom:10px">怀孕状态：<span style="color:var(--t1)">'+preg+'</span></div>';
+    }
+    h+='<div class="sr">';
+    h+='<div class="sb" style="text-align:center"><div class="k">💧 累计内射</div><div class="v p">'+pn('累计内射次数',0)+'<span style="font-size:11px;color:var(--t2)"> 次</span></div></div>';
+    h+='<div class="sb" style="text-align:center"><div class="k">🥛 乳汁</div><div class="v">'+(milk&&milk!=='无'?'<span style="color:#eb2f96">'+milk+'</span>':'<span style="color:var(--t2)">无</span>')+'</div></div></div>';
+    var tagH=tgs.length?tgs.map(function(t){return '<span class="pill" style="background:rgba(255,77,121,0.15);color:var(--pink);margin:2px;font-size:12px">🏷 '+t+'</span>'}).join(''):'<span style="font-size:11px;color:var(--t2)">暂无标签</span>';
+    h+='<div style="margin-top:8px"><div style="font-size:11px;color:var(--t2);margin-bottom:4px">调教标签</div>'+tagH+'</div>';
+    h+='</div></div>'; /* 关闭孕育与调教 */
+
+    /* L3: 调教训练档案（默认折叠，综合驯化视角） */
+    var o3t=!!window._ms.openL3['nd-train'];
+    var totalCum=pn('累计内射次数',0);var totalOrg=pn('高潮次数_阴道',0)+pn('高潮次数_后穴',0)+pn('高潮次数_乳头',0);
+    /* trainScore 阶梯硬阈值算法：服从基础分(0~20) + 8个驯化里程碑硬阈值 + 标签微调，clamp到0~100（破处项已删除） */
+    var trainScore=ob*0.2;
+    if(totalCum>0||sperm>0)trainScore+=10;
+    if(pn('敏感度_后穴',0)>=10||analL>=10)trainScore+=10;
+    if(mouth&&mouth!=='-'&&mouth!=='未知'&&mouth!=='无')trainScore+=5;
+    if(milk&&milk!=='无'&&milk!=='-')trainScore+=10;
+    if(hasPr)trainScore+=15;
+    if(ob>=70)trainScore+=10;
+    if(['敏感度_乳头','敏感度_阴蒂','敏感度_后穴','敏感度_深处'].every(function(k){return pn(k,0)>=50}))trainScore+=10;
+    if(marks&&marks!=='无'&&marks!=='-')trainScore+=5;
+    trainScore+=Math.min(10,tgs.length);
+    trainScore=_.clamp(Math.round(trainScore),0,100);
+    var trainLv,trainC,trainI;if(trainScore<15){trainLv='未启';trainC='#a0a0a0';trainI='🌱';}else if(trainScore<30){trainLv='入门';trainC='#5b9bd5';trainI='🪴';}else if(trainScore<50){trainLv='适应';trainC='#3283fa';trainI='🪢';}else if(trainScore<70){trainLv='顺服';trainC='#ff8c42';trainI='⛓';}else if(trainScore<90){trainLv='调熟';trainC='#eb2f96';trainI='🐾';}else{trainLv='圆满';trainC='#ff1744';trainI='🐖';}
+    var ms=[];
+    /* 破处徽章已删除（按用户需求精简） · vrgn变量与hasBroken逻辑仍保留供trainScore计算使用 */
+    if(totalCum>0||sperm>0)ms.push({i:'💧',t:'已尝精',c:'#eb2f96'});
+    if(pn('敏感度_后穴',0)>=10||analL>=10)ms.push({i:'🍑',t:'开后',c:'#ff8c42'});
+    if(mouth&&mouth!=='-'&&mouth!=='未知'&&mouth!=='无')ms.push({i:'👄',t:'熟口',c:'#eb2f96'});
+    if(milk&&milk!=='无'&&milk!=='-')ms.push({i:'🥛',t:'泌乳',c:'#eb2f96'});
+    if(hasPr)ms.push({i:'🤰',t:'受孕',c:'#ff4d79'});
+    if(ob>=70)ms.push({i:'🐕',t:'驯化',c:'#ff1744'});
+    if(['敏感度_乳头','敏感度_阴蒂','敏感度_后穴','敏感度_深处'].every(function(k){return pn(k,0)>=50}))ms.push({i:'⛓',t:'全开',c:'#ff1744'});
+    if(marks&&marks!=='无'&&marks!=='-')ms.push({i:'🩸',t:'留印',c:'#ff3b30'});
+    var domGap=ob-Math.max(0,af);var domT,domC;
+    /* 驯化倾向七阶分级：怨恨屈服(红) / 驯化强压≥40(深红) / 驯化领先≥25(粉) / 驯化微领先≥15(粉紫过渡) / 情服并进-15~+15(绿) / 心动未驯-30~-15(蓝) / 深爱独立<-30(浅蓝) */
+    if(af<0&&ob>=50){domT='怨恨却屈服·驯化压制，内心怀恨';domC='#ff3b30';}
+    else if(domGap>=40){domT='驯化强压·服从碾压情感，外顺内抗';domC='#ff1744';}
+    else if(domGap>=25){domT='驯化领先·服从明显快于情感';domC='#eb2f96';}
+    else if(domGap>=15){domT='驯化微领先·服从略快一步';domC='#c44dba';}
+    else if(domGap>=-15){domT='情服并进·经营平衡';domC='#52c41a';}
+    else if(domGap>=-30){domT='心动未驯·真心爱恋但独立';domC='#3283fa';}
+    else{domT='深爱独立·情深而未屈';domC='#5b9bd5';}
+    h+='<div class="l3'+(o3t?' on':'')+'" data-l3="nd-train" style="margin-top:6px"><div class="l3h" data-tl3="nd-train"><span>⛓ 调教训练档案 · '+trainI+' '+trainLv+' ('+trainScore+')</span><span style="display:flex;align-items:center;gap:4px"><span style="font-size:10px;color:var(--t2)">'+ms.length+'徽章·'+tgs.length+'标签</span><span class="ar">›</span></span></div><div class="l3b">';
+    h+='<div class="bcard" style="background:linear-gradient(135deg,'+trainC+'18,transparent);border-left:3px solid '+trainC+'"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:11px;color:var(--t2)">驯化进度</span><span style="font-weight:700;color:'+trainC+'">'+trainI+' '+trainLv+' · '+trainScore+'/100</span></div><div class="bbar" style="height:10px"><div class="bbar-f" style="width:'+trainScore+'%;background:linear-gradient(90deg,#5b9bd5,#3283fa,#ff8c42,#eb2f96,#ff1744)"></div><div class="bbar-mark" style="left:15%"></div><div class="bbar-mark" style="left:30%"></div><div class="bbar-mark" style="left:50%"></div><div class="bbar-mark" style="left:70%"></div><div class="bbar-mark" style="left:90%"></div></div><div class="btick"><span>未启</span><span>入门</span><span>适应</span><span>顺服</span><span>调熟</span><span>圆满</span></div></div>';
+    if(ms.length>0){h+='<div style="margin-top:8px"><div style="font-size:11px;color:var(--t2);margin-bottom:4px">🏆 里程碑（'+ms.length+'）</div><div style="display:flex;flex-wrap:wrap;gap:4px">';ms.forEach(function(m){h+='<span class="pill" style="background:'+m.c+'20;color:'+m.c+';border:1px solid '+m.c+'40">'+m.i+' '+m.t+'</span>';});h+='</div></div>';}
+    /* 三穴反射图表已删除（按用户需求精简调教档案视图） */
+    h+='<div style="margin-top:10px;padding:8px 10px;background:'+domC+'12;border-left:3px solid '+domC+';border-radius:6px"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">⚖️ 驯化倾向</div><div style="font-size:12px;color:'+domC+';font-weight:600">'+domT+'</div><div style="display:flex;gap:8px;font-size:10px;color:var(--t2);margin-top:4px"><span>好感<span style="color:var(--t1);font-weight:600"> '+af+'</span></span><span>服从<span style="color:var(--t1);font-weight:600"> '+ob+'</span></span><span>差值<span style="color:'+domC+';font-weight:600"> '+(domGap>=0?'+':'')+domGap+'</span></span></div></div>';
+    var prefs=p('癖好','-');var desire=p('性渴望','-');var taboo=p('雷点','-');
+    if(hasI(prefs)||hasI(desire)||hasI(taboo)){h+='<div style="margin-top:10px;border:1px dashed rgba(255,255,255,0.06);border-radius:6px;padding:8px 10px"><div style="font-size:11px;color:var(--t2);margin-bottom:4px">🔥 性向档案</div>';if(hasI(prefs))h+='<div style="font-size:12px;margin-bottom:3px"><span style="color:#eb2f96;font-weight:600">💋 癖好：</span><span style="color:var(--t1)">'+prefs+'</span></div>';if(hasI(desire))h+='<div style="font-size:12px;margin-bottom:3px"><span style="color:#ff4d79;font-weight:600">🔥 渴望：</span><span style="color:var(--t1)">'+desire+'</span></div>';if(hasI(taboo))h+='<div style="font-size:12px;margin-bottom:3px"><span style="color:var(--orange);font-weight:600">⛔ 雷点：</span><span style="color:var(--t1)">'+taboo+'</span></div>';h+='</div>';}
+    if(tgs.length>0){h+='<div style="margin-top:10px"><div style="font-size:11px;color:var(--t2);margin-bottom:4px">🏷 调教标签（'+tgs.length+'）</div><div style="display:flex;flex-wrap:wrap;gap:4px">';tgs.forEach(function(t){h+='<span class="pill" style="background:rgba(255,77,121,0.15);color:var(--pink);border:1px solid rgba(255,77,121,0.3)">'+t+'</span>';});h+='</div></div>';}
+    h+='<div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px"><div class="sb" style="text-align:center"><div class="k">⏱️ 累计性交</div><div class="v">'+pn('累计性交时长_分钟',0)+'<span style="font-size:11px;color:var(--t2)"> 分</span></div></div><div class="sb" style="text-align:center"><div class="k">💧 累计内射</div><div class="v p">'+totalCum+'<span style="font-size:11px;color:var(--t2)"> 次</span></div></div><div class="sb" style="text-align:center"><div class="k">🌊 高潮总计</div><div class="v p">'+totalOrg+'<span style="font-size:11px;color:var(--t2)"> 次</span></div></div><div class="sb" style="text-align:center"><div class="k">🩸 体表标记</div><div class="v" style="font-size:12px">'+(marks&&marks!=='无'&&marks!=='-'?'<span style="color:var(--red);font-weight:700">有</span>':'<span style="color:var(--t2)">无</span>')+'</div></div></div>';
+    if(lastSex&&lastSex!=='无'&&lastSex!=='-')h+='<div class="bdesc hot" style="margin-top:10px"><span style="font-size:11px;color:var(--red);font-weight:600">🔥 最近：</span>'+lastSex+'</div>';
+    h+='</div></div>'; /* 关闭调教档案 L3 */
+
+    h+='</div></div>'; /* 关闭右栏 nd-col-r 与 nd-split */
+
+    /* L2 财务与代理已合并入姓名头部紧凑卡，原底部重复块已删除 */
+
+    $('#nd').html(h);
+  }
+
+  /* === 右栏Tab：经济 === */
+  function rEco(u,d){
+    var wl=Number(_.get(u,'财富',0))||0;var dr=Number(_.get(u,'资产_债权',0))||0;var dl=Number(_.get(u,'资产_债务',0))||0;var nt=wl+dr-dl;
+    var lr=_.get(d,'势力.借贷记录',{});var ac=0,od=0,rv=0,bd=0;
+    _.forEach(lr,function(r){var s=_.get(r,'状态','');var p=Number(_.get(r,'本金',0))||0;var i=Number(_.get(r,'利息',0))||0;if(s==='进行中'||s==='暴力催收中'){ac++;rv+=p+i;}if(s==='逾期'||s==='暴力催收中')od++;if(String(s).indexOf('坏账')>=0)bd++;});
+
+    /* 财务评级 */
+    var rateLv,rateC;
+    if(nt>=2000000){rateLv='豪富';rateC='#ff4d79';}
+    else if(nt>=800000){rateLv='富裕';rateC='#eb2f96';}
+    else if(nt>=300000){rateLv='宽裕';rateC='#52c41a';}
+    else if(nt>=50000){rateLv='小康';rateC='#3283fa';}
+    else if(nt>=5000){rateLv='普通';rateC='#5b9bd5';}
+    else if(nt>=0){rateLv='拮据';rateC='#ff9500';}
+    else{rateLv='负债';rateC='#ff3b30';}
+
+    var h='';
+    /* 净资产+评级头卡 */
+    h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(135deg,'+rateC+'20,'+rateC+'05);border:1px solid '+rateC+'40;border-radius:var(--rs);margin-bottom:8px"><div><div style="font-size:10px;color:var(--t2);margin-bottom:2px">💎 净资产</div><div style="font-size:22px;font-weight:800;color:'+rateC+'">'+fm(nt)+'</div></div><div style="text-align:right"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">财务评级</div><div style="font-size:14px;font-weight:700;color:'+rateC+'">'+rateLv+'</div></div></div>';
+
+    /* 资产构成可视化条 */
+    var grossT=Math.max(wl+dr+dl,1);
+    h+='<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t2);margin-bottom:3px"><span>📊 资产构成</span><span>毛额 '+fm(wl+dr+dl)+'</span></div>';
+    h+='<div style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(0,0,0,0.3)">';
+    if(wl>0)h+='<div style="width:'+(wl/grossT*100)+'%;background:#34c759"></div>';
+    if(dr>0)h+='<div style="width:'+(dr/grossT*100)+'%;background:#3283fa"></div>';
+    if(dl>0)h+='<div style="width:'+(dl/grossT*100)+'%;background:#ff4d79"></div>';
+    h+='</div><div style="display:flex;justify-content:space-between;font-size:9px;color:var(--t2);margin-top:3px"><span style="color:#34c759">●现金</span><span style="color:#3283fa">●债权</span><span style="color:#ff4d79">●负债</span></div></div>';
+
+    /* 四宫格 */
+    h+='<div class="sr"><div class="sb"><div class="k">💰 流动</div><div class="v g">'+fm(wl)+'</div></div><div class="sb"><div class="k">📈 债权</div><div class="v b">'+fm(dr)+'</div></div><div class="sb"><div class="k">📉 负债</div><div class="v p">'+fm(dl)+'</div></div><div class="sb"><div class="k">💎 净额</div><div class="v" style="color:'+rateC+'">'+fm(nt)+'</div></div></div>';
+
+    /* 借贷状态横条 */
+    h+='<div style="margin-top:10px;font-size:12px;color:var(--t2);padding:8px 10px;background:rgba(0,0,0,0.12);border-radius:6px">📒 进行 <span style="color:var(--blue);font-weight:600">'+ac+'</span> · 逾期 <span style="color:'+(od>0?'var(--pink)':'var(--t2)')+';font-weight:600">'+od+'</span> · 坏账 <span style="color:'+(bd>0?'var(--red)':'var(--t2)')+';font-weight:600">'+bd+'</span> · 应收 <span style="color:var(--orange);font-weight:600">'+fm(rv)+'</span></div>';
+
+    /* 本月流水卡片 + 月底倒计时 */
+    var monLoan=Number(_.get(d,'势力.本月放贷支出',0))||0;
+    var monBack=Number(_.get(d,'势力.本月回款收入',0))||0;
+    var monAgent=Number(_.get(d,'势力.本月代理上交',0))||0;
+    var monNet=monBack+monAgent-monLoan;
+    var dateRaw=String(_.get(d,'世界.当前日期','')||'');
+    var ddp=dateRaw.replace(/年|月/g,'-').replace(/日/,'').split('-');
+    var curY=parseInt(ddp[0])||2013;var curM=parseInt(ddp[1])||1;var curD=parseInt(ddp[2])||1;
+    var lastDay=28;try{lastDay=new Date(curY,curM,0).getDate();}catch(e){}
+    var daysToEnd=Math.max(0,lastDay-curD);
+    h+='<div style="margin-top:10px;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,0,0,0.12);font-size:12px;font-weight:600;color:var(--blue)"><span>📅 本月流水</span><span style="font-size:10px;color:var(--t2);font-weight:500">距月结 '+daysToEnd+' 天</span></div>';
+    h+='<div style="padding:10px 12px"><div class="sr">';
+    h+='<div class="sb"><div class="k">📤 放贷支出</div><div class="v o">'+fm(monLoan)+'</div></div>';
+    h+='<div class="sb"><div class="k">📥 回款收入</div><div class="v g">'+fm(monBack)+'</div></div>';
+    h+='<div class="sb"><div class="k">🎭 代理上交</div><div class="v b">'+fm(monAgent)+'</div></div>';
+    h+='<div class="sb"><div class="k">💹 净流入</div><div class="v" style="color:'+(monNet>=0?'#52c41a':'#ff3b30')+'">'+(monNet>=0?'+':'')+fm(monNet)+'</div></div>';
+    h+='</div></div></div>';
+
+    var lk=Object.keys(lr);
+    if(lk.length>0){var o2=!!window._ms.openL2['eco-loan'];h+='<div class="l2'+(o2?' on':'')+'" data-l2="eco-loan" style="margin-top:8px"><div class="l2h" data-tl2="eco-loan">📒 借贷台账（'+lk.length+'条）<span class="ar">›</span></div><div class="l2b">';_.forEach(lr,function(rec,deb){var s=_.get(rec,'状态','-');var p=Number(_.get(rec,'本金',0))||0;var it=Number(_.get(rec,'利息',0))||0;var du=_.get(rec,'到期日','-');var sc='#a0a0a0';if(String(s).indexOf('逾期')>=0||String(s).indexOf('坏账')>=0)sc='#ff4d79';else if(String(s).indexOf('暴力')>=0)sc='#ff8c42';else if(String(s).indexOf('已还清')>=0)sc='#52c41a';else if(String(s).indexOf('进行中')>=0)sc='var(--blue)';h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.04);font-size:12px"><span><span style="font-weight:600">'+deb+'</span> <span style="font-size:10px;padding:1px 6px;background:'+sc+'22;color:'+sc+';border-radius:4px;margin-left:4px">'+s+'</span><div style="font-size:10px;color:var(--t2);margin-top:2px">到期 '+du+'</div></span><span style="color:var(--orange);font-weight:600">'+fm(p+it)+'</span></div>';});h+='</div></div>';}
+    var bp=_.get(u,'背包',{});var be=_.entries(bp).filter(function(p){return Number(p[1])>0});
+    var o2b=!!window._ms.openL2['eco-bp'];h+='<div class="l2'+(o2b?' on':'')+'" data-l2="eco-bp" style="margin-top:8px"><div class="l2h" data-tl2="eco-bp">🎒 背包（'+be.length+'类）<span class="ar">›</span></div><div class="l2b">';
+    if(be.length===0){h+='<div style="font-size:12px;color:var(--t2)">空</div>';}else{h+='<div style="display:flex;flex-wrap:wrap;gap:4px">';be.forEach(function(p){h+='<span style="display:inline-flex;align-items:center;gap:3px;padding:3px 9px;background:rgba(0,0,0,0.2);border-radius:6px;font-size:11px"><span>'+p[0]+'</span><span style="color:var(--orange);font-weight:600">×'+p[1]+'</span></span>'});h+='</div>';}
+    h+='</div></div>';$('#tab-eco').html(h);
+  }
+
+  /* === 右栏Tab：商城 === */
+  function rShop(ad,u,d){
+    var sl=_.get(ad,'系统.商品列表',{});var pl=_.get(ad,'系统.商品池',{});
+    var wl=Number(_.get(u,'财富',0))||0;var h='';var ks=Object.keys(sl);
+
+    /* 顶部刷新信息条 */
+    var lastRefresh=String(_.get(ad,'系统.商品上次刷新日期','未初始化')||'未初始化');
+    var dateRaw=String(_.get(d,'世界.当前日期','')||'');
+    var ddp=dateRaw.replace(/年|月/g,'-').replace(/日/,'').split('-');
+    var curY=parseInt(ddp[0])||2013;var curM=parseInt(ddp[1])||1;var curD=parseInt(ddp[2])||1;
+    var daysSince=0,nextRotate=7;
+    if(lastRefresh&&lastRefresh!=='未初始化'){try{var rdp=lastRefresh.replace(/年|月/g,'-').replace(/日/,'').split('-');var rY=parseInt(rdp[0])||2013;var rM=parseInt(rdp[1])||1;var rD=parseInt(rdp[2])||1;var t1=new Date(curY,curM-1,curD,12).getTime();var t0=new Date(rY,rM-1,rD,12).getTime();daysSince=Math.max(0,Math.floor((t1-t0)/86400000));nextRotate=Math.max(0,7-daysSince);}catch(e){}}
+    var needRotate=(!lastRefresh||lastRefresh==='未初始化'||ks.length<3||daysSince>=7);
+    var rotateClr=needRotate?'#ff4d79':'#5b9bd5';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:linear-gradient(135deg,'+rotateClr+'18,'+rotateClr+'05);border:1px solid '+rotateClr+'30;border-radius:var(--rs);margin-bottom:8px;font-size:11px"><div><div style="color:var(--t2)">🔄 上次轮换</div><div style="color:var(--t1);font-weight:600;margin-top:1px">'+lastRefresh+'</div></div><div style="text-align:center"><div style="color:var(--t2)">📦 上架</div><div style="color:var(--orange);font-weight:700;font-size:14px;margin-top:1px">'+ks.length+'</div></div><div style="text-align:right"><div style="color:var(--t2)">'+(needRotate?'⚠️ 需轮换':'⏳ 距下次')+'</div><div style="color:'+rotateClr+';font-weight:600;margin-top:1px">'+(needRotate?'立即':nextRotate+'天')+'</div></div></div>';
+
+    if(ks.length===0){h+='<div style="color:var(--t2);text-align:center;padding:16px;font-size:13px">暂无商品（待轮换）</div>';}
+    else{
+      /* 按类型分组 */
+      var grp={'消耗品':[],'装备':[],'服务':[],'其他':[]};
+      ks.forEach(function(nm){var it=sl[nm];var tp=String(_.get(it,'类型','其他')||'其他');if(!grp[tp])tp='其他';grp[tp].push(nm);});
+      var grpIcon={'消耗品':'🧪','装备':'⚔️','服务':'🤝','其他':'📦'};
+      var grpClr={'消耗品':'#52c41a','装备':'#3283fa','服务':'#eb2f96','其他':'#a0a0a0'};
+
+      ['消耗品','装备','服务','其他'].forEach(function(tp){
+        if(grp[tp].length===0)return;
+        h+='<div style="display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-size:11px;font-weight:600;color:'+grpClr[tp]+'"><span>'+grpIcon[tp]+' '+tp+'</span><span style="flex:1;height:1px;background:'+grpClr[tp]+'30"></span><span style="font-size:10px;color:var(--t2);font-weight:500">'+grp[tp].length+'件</span></div>';
+        grp[tp].forEach(function(nm){
+          var it=sl[nm];var pr=Number(_.get(it,'价格',0))||0;var ds=_.get(it,'描述','-');var ef=_.get(it,'效果','');var bt=_.get(it,'已购买',false);var cb=!bt&&wl>=pr;
+          var labelTxt=bt?'已购':(wl<pr?'不足':'购买');
+          h+='<div class="si"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px"><span>'+nm+'</span><span style="font-size:9px;padding:1px 6px;background:'+grpClr[tp]+'22;color:'+grpClr[tp]+';border-radius:4px">'+tp+'</span></div><div style="font-size:11px;color:var(--t2);margin-top:3px;line-height:1.5">'+ds+'</div>'+(ef?'<div style="font-size:10px;color:'+grpClr[tp]+';margin-top:2px;font-style:italic">✦ '+ef+'</div>':'')+'</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:12px"><div style="font-size:15px;font-weight:700;color:'+(wl<pr&&!bt?'var(--red)':'var(--orange)')+'">'+fm(pr)+'</div><div class="btn'+(cb?'':' off')+'" data-bn="'+nm+'" data-bp="'+pr+'">'+labelTxt+'</div></div></div>';
+        });
+      });
+    }
+    /* 底部信息+操作 */
+    var poolSz=Object.keys(pl).length;
+    h+='<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(0,0,0,0.12);border-radius:6px;font-size:10px;color:var(--t2)"><span>🏛️ 商品池存量：<span style="color:var(--blue);font-weight:600">'+poolSz+'</span></span><span>💰 余额：<span style="color:var(--green);font-weight:600">'+fm(wl)+'</span></span></div>';
+    h+='<div style="text-align:center;margin-top:8px"><div class="btn" id="btn-sr" style="background:rgba(50,131,250,0.15);color:var(--blue);border-color:rgba(50,131,250,0.3)">🔄 强制刷新</div></div>';
+    $('#tab-shop').html(h);
+  }
+
+  /* === 右栏Tab：势力 === */
+  function rFac(ad,arc,u){
+    var h='';
+    var ind=_.get(ad,'势力.产业',{});var ik=Object.keys(ind);
+    var bui=_.get(ad,'势力.部队',{});var bk=Object.keys(bui);
+    var lr=_.get(ad,'势力.借贷记录',{});var lk=Object.keys(lr);
+    var wlT=Number(_.get(u,'财富',0))||0;var drT=Number(_.get(u,'资产_债权',0))||0;var dlT=Number(_.get(u,'资产_债务',0))||0;var ntT=wlT+drT-dlT;
+    /* 借贷盘统计 */
+    var laA=0,laO=0,laB=0,laR=0;
+    _.forEach(lr,function(r){var s=String(_.get(r,'状态',''));var p=Number(_.get(r,'本金',0))||0;var i=Number(_.get(r,'利息',0))||0;if(s.indexOf('进行')>=0||s.indexOf('暴力')>=0){laA++;laR+=p+i;}if(s.indexOf('逾期')>=0)laO++;if(s.indexOf('坏账')>=0)laB++;});
+    /* 代理人统计 */
+    var agC=0;_.forEach(arc,function(n){var ro=String(_.get(n,'代理人身份','无')||'无');if(ro&&ro!=='无'&&ro!=='-')agC++;});
+    /* 综合评分+势力等级 */
+    var score=ik.length*30+agC*15+laA*5+bk.length*20+Math.floor(ntT/100000);
+    var pwLv,pwC,pwDesc;
+    if(score>=200){pwLv='霸主';pwC='#ff1744';pwDesc='县城地下势力实质掌控者';}
+    else if(score>=100){pwLv='豪强';pwC='#ff4d79';pwDesc='县城底层一方诸侯';}
+    else if(score>=50){pwLv='地头蛇';pwC='#eb2f96';pwDesc='形成稳定盘口的本土势力';}
+    else if(score>=20){pwLv='扩张期';pwC='#ff9500';pwDesc='业务初成，影响力外溢';}
+    else if(score>=5){pwLv='起步期';pwC='#52c41a';pwDesc='初步形成业务雏形';}
+    else if(score>=1){pwLv='萌芽';pwC='#5b9bd5';pwDesc='零星业务，尚未成型';}
+    else{pwLv='空白';pwC='#a0a0a0';pwDesc='尚未建立任何势力';}
+    /* 势力等级头卡 */
+    h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(135deg,'+pwC+'20,'+pwC+'05);border:1px solid '+pwC+'40;border-radius:var(--rs);margin-bottom:8px"><div><div style="font-size:10px;color:var(--t2);margin-bottom:2px">⚔️ 势力等级</div><div style="font-size:22px;font-weight:800;color:'+pwC+'">'+pwLv+'</div><div style="font-size:10px;color:var(--t2);margin-top:2px">'+pwDesc+'</div></div><div style="text-align:right"><div style="font-size:10px;color:var(--t2);margin-bottom:2px">综合评分</div><div style="font-size:20px;font-weight:800;color:'+pwC+'">'+score+'</div></div></div>';
+    /* 综合四宫格 */
+    h+='<div class="sr" style="margin-bottom:8px"><div class="sb"><div class="k">🏭 产业</div><div class="v b">'+ik.length+'</div></div><div class="sb"><div class="k">🎭 代理人</div><div class="v p">'+agC+'</div></div><div class="sb"><div class="k">📒 在贷</div><div class="v o">'+laA+'</div></div><div class="sb"><div class="k">⚔️ 部队</div><div class="v g">'+bk.length+'</div></div></div>';
+    /* 本月业务可视化条 */
+    var monLoan=Number(_.get(ad,'势力.本月放贷支出',0))||0;var monBack=Number(_.get(ad,'势力.本月回款收入',0))||0;var monAgent=Number(_.get(ad,'势力.本月代理上交',0))||0;var monNet=monBack+monAgent-monLoan;
+    h+='<div style="border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,0,0,0.12);font-size:12px;font-weight:600;color:var(--blue)"><span>📊 本月业务</span><span style="font-size:10px;color:var(--t2);font-weight:500">净流入 <span style="color:'+(monNet>=0?'#52c41a':'#ff3b30')+';font-weight:700">'+(monNet>=0?'+':'')+fm(monNet)+'</span></span></div>';
+    var maxAbs=Math.max(monLoan,monBack,monAgent,1);
+    h+='<div style="padding:10px 12px"><div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">📤 放贷支出</span><span style="color:var(--orange);font-weight:600">'+fm(monLoan)+'</span></div><div style="height:6px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden"><div style="width:'+(monLoan/maxAbs*100)+'%;height:100%;background:#ff9500"></div></div></div>';
+    h+='<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">📥 回款收入</span><span style="color:var(--green);font-weight:600">'+fm(monBack)+'</span></div><div style="height:6px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden"><div style="width:'+(monBack/maxAbs*100)+'%;height:100%;background:#34c759"></div></div></div>';
+    h+='<div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t2)">🎭 代理上交</span><span style="color:var(--blue);font-weight:600">'+fm(monAgent)+'</span></div><div style="height:6px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden"><div style="width:'+(monAgent/maxAbs*100)+'%;height:100%;background:#3283fa"></div></div></div></div></div>';
+    /* 借贷盘汇总 */
+    if(lk.length>0){h+='<div style="display:flex;gap:8px;padding:8px 10px;background:rgba(0,0,0,0.12);border-radius:6px;font-size:11px;color:var(--t2);margin-bottom:8px;flex-wrap:wrap"><span>📒 在贷 <span style="color:var(--blue);font-weight:600">'+laA+'</span></span><span>逾期 <span style="color:'+(laO>0?'var(--pink)':'var(--t2)')+';font-weight:600">'+laO+'</span></span><span>坏账 <span style="color:'+(laB>0?'var(--red)':'var(--t2)')+';font-weight:600">'+laB+'</span></span><span style="margin-left:auto">应收 <span style="color:var(--orange);font-weight:600">'+fm(laR)+'</span></span></div>';}
+    /* 产业列表（折叠） */
+    if(ik.length>0){
+      var o2i=!!window._ms.openL2['fac-ind'];var indH='';
+      ik.forEach(function(nm){var i=ind[nm];var inc=Number(_.get(i,'月收入',0))||0;var out=Number(_.get(i,'月支出',0))||0;var net=inc-out;var st=String(_.get(i,'状态','正常'));var stC='var(--green)';if(st.indexOf('查抄')>=0)stC='var(--red)';else if(st.indexOf('停业')>=0)stC='var(--pink)';else if(st.indexOf('扩张')>=0)stC='var(--orange)';
+        indH+='<div style="padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.04)"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span style="font-weight:600">'+nm+'</span><span style="font-size:10px;padding:1px 6px;background:'+stC+'22;color:'+stC+';border-radius:4px">'+st+'</span></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px;color:var(--t2)"><span>入 <span style="color:var(--green);font-weight:600">'+fm(inc)+'</span></span><span>出 <span style="color:var(--pink);font-weight:600">'+fm(out)+'</span></span><span>净 <span style="color:'+(net>=0?'#52c41a':'#ff3b30')+';font-weight:600">'+(net>=0?'+':'')+fm(net)+'</span></span></div></div>';
+      });
+      h+='<div class="l2'+(o2i?' on':'')+'" data-l2="fac-ind" style="margin-top:8px"><div class="l2h" data-tl2="fac-ind">🏭 产业（'+ik.length+'家）<span class="ar">›</span></div><div class="l2b">'+indH+'</div></div>';
+    }
+    /* 部队列表（折叠） */
+    if(bk.length>0){
+      var o2b=!!window._ms.openL2['fac-bui'];var buiH='';
+      bk.forEach(function(nm){var b=bui[nm];var num=Number(_.get(b,'人数',0))||0;var mor=Number(_.get(b,'士气',0))||0;var eq=String(_.get(b,'装备','-'));var morC=mor>=70?'#52c41a':mor>=40?'#ff9500':'#ff3b30';
+        buiH+='<div style="padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.04)"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span style="font-weight:600">'+nm+'</span><span>👥 <span style="color:var(--blue);font-weight:600">'+num+'</span> 人</span></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px;color:var(--t2)"><span>士气 <span style="color:'+morC+';font-weight:600">'+mor+'</span></span><span>装备：'+eq+'</span></div></div>';
+      });
+      h+='<div class="l2'+(o2b?' on':'')+'" data-l2="fac-bui" style="margin-top:8px"><div class="l2h" data-tl2="fac-bui">⚔️ 部队（'+bk.length+'支）<span class="ar">›</span></div><div class="l2b">'+buiH+'</div></div>';
+    }
+    /* 代理人按身份分组（折叠） */
+    if(agC>0){
+      var o2a=!!window._ms.openL2['fac-ag'];var agH='';var agByRole={};
+      _.forEach(arc,function(n,nm){var ro=String(_.get(n,'代理人身份','无')||'无');if(ro&&ro!=='无'&&ro!=='-'){if(!agByRole[ro])agByRole[ro]=[];agByRole[ro].push({nm:nm,n:n});}});
+      var roIc={'拉新代理':'🌹','催收代理':'💢','情报代理':'🔍','边境代理':'🌏'};
+      var roCl={'拉新代理':'#ff4d79','催收代理':'#ff9500','情报代理':'#3283fa','边境代理':'#52c41a'};
+      Object.keys(agByRole).forEach(function(ro){var ic=roIc[ro]||'🎭';var cl=roCl[ro]||'var(--blue)';
+        agH+='<div style="display:flex;align-items:center;gap:6px;margin:8px 0 4px;font-size:11px;font-weight:600;color:'+cl+'"><span>'+ic+' '+ro+'</span><span style="flex:1;height:1px;background:'+cl+'30"></span><span style="font-size:10px;color:var(--t2);font-weight:500">'+agByRole[ro].length+'人</span></div>';
+        agByRole[ro].forEach(function(it){var n=it.n;var pc=Number(_.get(n,'分润比例',0))||0;var sj=Number(_.get(n,'本月上交',0))||0;var fr=Number(_.get(n,'本月分润',0))||0;var yj=String(_.get(n,'代理人业绩','-'));
+          agH+='<div style="padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.04);font-size:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600">'+it.nm+'</span><span style="font-size:10px;color:var(--t2)">分润 <span style="color:var(--orange);font-weight:600">'+pc+'%</span></span></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:3px;color:var(--t2)"><span>上交 <span style="color:var(--green);font-weight:600">'+fm(sj)+'</span></span><span>自留 <span style="color:var(--orange);font-weight:600">'+fm(fr)+'</span></span></div>'+(yj&&yj!=='-'?'<div style="font-size:10px;color:var(--t2);margin-top:2px">业绩：'+yj+'</div>':'')+'</div>';
+        });
+      });
+      h+='<div class="l2'+(o2a?' on':'')+'" data-l2="fac-ag" style="margin-top:8px"><div class="l2h" data-tl2="fac-ag">🎭 代理人网络（'+agC+'人）<span class="ar">›</span></div><div class="l2b">'+agH+'</div></div>';
+    }
+    /* 关系网TOP8（折叠） */
+    var ranked=_(arc).map(function(n,nm){return{nm:nm,a:Number(_.get(n,'好感度',0))||0,o:Number(_.get(n,'服从值',0))||0,s:_.get(n,'状态','-'),r:_.get(n,'目前关系','-')}}).orderBy(['a','o'],['desc','desc']).take(8).value();
+    if(ranked.length>0){
+      var o2r=!!window._ms.openL2['fac-rel'];var rH='';
+      ranked.forEach(function(i){var aC=i.a>=70?'var(--pink)':i.a>=30?'var(--orange)':i.a>=0?'var(--blue)':'var(--red)';var oC=i.o>=70?'var(--pink)':i.o>=30?'var(--orange)':'var(--blue)';
+        rH+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.04);font-size:12px"><div style="flex:1;min-width:0"><div style="font-weight:600">'+i.nm+'</div><div style="font-size:10px;color:var(--t2);margin-top:1px">'+i.r+' · '+i.s+'</div></div><div style="display:flex;gap:8px;font-size:11px"><span>好<span style="color:'+aC+';font-weight:700">'+i.a+'</span></span><span>从<span style="color:'+oC+';font-weight:700">'+i.o+'</span></span></div></div>';
+      });
+      h+='<div class="l2'+(o2r?' on':'')+'" data-l2="fac-rel" style="margin-top:8px"><div class="l2h" data-tl2="fac-rel">🕸️ 关系网 TOP'+ranked.length+'<span class="ar">›</span></div><div class="l2b">'+rH+'</div></div>';
+    }
+
+    /* 业务健康度三轴 */
+    var fundH=Math.max(0,Math.min(100,Math.floor((ntT/100000)*5+(monNet>=0?20:-10)+50)));
+    var netwH=Math.min(100,agC*15+ranked.length*5);
+    var scaleH=Math.min(100,ik.length*20+lk.length*8+bk.length*15);
+    function _hb(k,v,c){return '<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px"><span style="color:var(--t2)">'+k+'</span><span style="color:'+c+';font-weight:600">'+v+'%</span></div><div style="height:6px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden"><div style="width:'+v+'%;height:100%;background:'+c+';transition:width 0.5s"></div></div></div>';}
+    h+='<div style="margin-top:10px;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,0,0,0.12);font-size:12px;font-weight:600;color:var(--blue)"><span>📊 业务健康度</span><span style="font-size:10px;color:var(--t2);font-weight:500">综合 '+Math.floor((fundH+netwH+scaleH)/3)+'%</span></div><div style="padding:10px 12px">';
+    h+=_hb('💰 资金健康',fundH,'#34c759');
+    h+=_hb('🕸️ 人脉网络',netwH,'#3283fa');
+    h+=_hb('🏗️ 业务规模',scaleH,'#ff9500');
+    h+='</div></div>';
+
+    /* 风险预警 */
+    var risks=[];
+    if(laB>0)risks.push({c:'#ff3b30',i:'⛔',t:'存在 '+laB+' 笔坏账，建议核销或转暴力催收'});
+    if(laO>0)risks.push({c:'#ff9500',i:'⚠️',t:laO+' 笔贷款已逾期，需立即施压回收'});
+    if((ik.length>0||lk.length>0)&&monNet<0)risks.push({c:'#ff9500',i:'📉',t:'本月净流入为负 ('+fm(monNet)+')，注意现金流'});
+    _.forEach(bui,function(b,nm){var m=Number(_.get(b,'士气',100))||0;if(m<40)risks.push({c:'#ff9500',i:'⚔️',t:'「'+nm+'」士气低 ('+m+')，需安抚或激励'});});
+    var idleAg=0;_.forEach(arc,function(n){var ro=String(_.get(n,'代理人身份','无')||'无');if(ro&&ro!=='无'&&ro!=='-'){var yj=String(_.get(n,'代理人业绩','-'));if(!yj||yj==='-'||yj==='无')idleAg++;}});
+    if(idleAg>0)risks.push({c:'#5b9bd5',i:'💼',t:idleAg+' 位代理人本月暂无业绩，可派任务'});
+    if(ik.length===0&&agC===0&&lk.length===0)risks.push({c:'#5b9bd5',i:'🌱',t:'势力尚未起步，建议先建立首个产业或招募拉新代理'});
+
+    if(risks.length>0){
+      h+='<div style="margin-top:10px;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(255,77,121,0.1);font-size:12px;font-weight:600;color:var(--pink)"><span>🚨 风险与提醒</span><span style="font-size:10px;color:var(--t2);font-weight:500">'+risks.length+' 项</span></div><div style="padding:6px 12px 8px">';
+      risks.forEach(function(r,idx){var br=idx<risks.length-1?'1px dashed rgba(255,255,255,0.04)':'none';h+='<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:12px;border-bottom:'+br+'"><span style="color:'+r.c+';font-weight:600;flex-shrink:0">'+r.i+'</span><span style="color:var(--t1);line-height:1.5">'+r.t+'</span></div>';});
+      h+='</div></div>';
+    }else{
+      h+='<div style="margin-top:10px;padding:10px 12px;background:rgba(52,199,89,0.08);border:1px solid rgba(52,199,89,0.25);border-radius:var(--rs);font-size:12px;color:#34c759;font-weight:600;display:flex;align-items:center;gap:6px">✓ 业务运行平稳，暂无风险预警</div>';
+    }
+
+    /* 发展阶段建议 */
+    var advice;
+    if(score===0)advice='先建立首个产业（如开网吧、台球厅），或招募一位精神小妹做拉新代理，从0到1迈出第一步。';
+    else if(score<5)advice='巩固现有业务，把首笔放贷利息按时收齐，建立"准时还款"的市场口碑，为扩客源做准备。';
+    else if(score<20)advice='可在县城增设一处常驻据点（茶馆/网吧前台），招募1~2名催收代理，开始系统化催收流程。';
+    else if(score<50)advice='扩张至城南职校片区，渗透精神小妹社群当下线代理，考虑跨乡镇放贷业务。';
+    else if(score<100)advice='向边境延伸触手，建立跨境通道情报网，整合零散借贷盘，警惕同行盯梢与白道清算。';
+    else if(score<200)advice='整合小帮派组建半正式武装，与白道建立稳定关系，开始考虑产业合法化转型。';
+    else advice='维持势力平衡，扶持代理人独立运营，分散风险并培养接班人；警惕白道清算与跨域势力围剿。';
+
+    /* 下阶段进度条（到下一个等级还差多少分） */
+    var thresholds=[1,5,20,50,100,200];var nextScore=null;
+    for(var ti=0;ti<thresholds.length;ti++){if(score<thresholds[ti]){nextScore=thresholds[ti];break;}}
+    var progressTxt='';
+    if(nextScore!==null){var prevS=ti>0?thresholds[ti-1]:0;var prog=Math.floor((score-prevS)/(nextScore-prevS)*100);progressTxt='<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t2);margin-bottom:3px"><span>距下阶段</span><span>'+score+' / '+nextScore+'</span></div><div style="height:5px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden"><div style="width:'+prog+'%;height:100%;background:'+pwC+';transition:width 0.5s"></div></div></div>';}
+
+    h+='<div style="margin-top:10px;padding:10px 12px;background:linear-gradient(135deg,'+pwC+'12,transparent);border:1px dashed '+pwC+'50;border-radius:var(--rs)"><div style="font-size:11px;color:'+pwC+';font-weight:600;margin-bottom:4px">💡 发展阶段建议 · '+pwLv+'</div><div style="font-size:12px;color:var(--t1);line-height:1.6">'+advice+'</div>'+progressTxt+'</div>';
+
+    $('#tab-fac').html(h);
+  }
+
+  /* === 右栏Tab：地图（俯视图样式） === */
+  function rMap(d){
+    var rawMk=_.get(d,'地图标记',{});
+    var mockResult=injectMockIfSparse(rawMk);
+    var mk=mockResult.data;var isMocked=mockResult.mocked;
+    window._ms.mapData=mk; /* 缓存供模态框使用 */
+    var ks=Object.keys(mk);var h='';
+    var w=_.get(d,'世界',{});
+    var curD=String(_.get(w,'当前详细地点','')||'');
+    var curMi=String(_.get(w,'当前次要地区','')||'');
+    var curMj=String(_.get(w,'当前主要地区','')||'');
+    /* 当前位置头卡 */
+    var crumb=[curMj,curMi,curD].filter(function(s){return s&&s!=='-'}).join(' › ');
+    h+='<div style="background:linear-gradient(135deg,rgba(50,131,250,0.12),rgba(50,131,250,0.02));border:1px solid rgba(50,131,250,0.35);border-radius:var(--rs);padding:10px 14px;margin-bottom:8px"><div style="font-size:10px;color:var(--t2);margin-bottom:4px">📍 当前所在</div><div style="font-size:14px;font-weight:700;color:var(--blue);line-height:1.4;word-break:break-all">'+(crumb||'未知')+'</div></div>';
+    if(isMocked){
+      h+='<div style="margin-bottom:8px;padding:8px 10px;background:rgba(255,149,0,0.1);border:1px dashed rgba(255,149,0,0.35);border-radius:6px;font-size:11px;color:var(--orange);line-height:1.5">🧪 <b>测试模式</b>：当前 /地图标记/ 真实点位&lt;3，已注入 '+ks.length+' 个 mock 测试地点用于UI联调。AI 推进剧情后真实点位&ge;3 时自动切回真实数据。</div>';
+    }
+    if(ks.length===0){
+      h+='<div style="color:var(--t2);text-align:center;padding:16px;font-size:13px">暂无地图标记</div>';
+      $('#tab-map').html(h);return;
+    }
+    /* 三宫格统计 */
+    var ctlMe=0,ctlOt=0;
+    ks.forEach(function(nm){var c=String(_.get(mk[nm],'控制方','')||'');if(c==='雨辰')ctlMe++;else if(c&&c!=='-')ctlOt++;});
+    h+='<div class="sr" style="margin-bottom:8px"><div class="sb"><div class="k">🏴 雨辰控制</div><div class="v g">'+ctlMe+'</div></div><div class="sb"><div class="k">🚩 他方控制</div><div class="v p">'+ctlOt+'</div></div><div class="sb"><div class="k">📌 总点位</div><div class="v b">'+ks.length+'</div></div></div>';
+    /* 按主要地区分组 */
+    var domains={'家':[],'县城':[],'边境':[],'国外':[],'其他':[]};
+    ks.forEach(function(nm){
+      var m=mk[nm];var area=String(_.get(m,'区域','')||'');var dom='其他';
+      if(/家|别墅|新区|院/.test(area)||/家|别墅/.test(nm))dom='家';
+      else if(/金三角|柬埔寨|泰国|曼谷|河内|金边|波贝|国外|勐邦/.test(area))dom='国外';
+      else if(/边境|口岸|磨憨|磨丁|缅|老挝|越南|泰缅|中越|中缅/.test(area))dom='边境';
+      else if(/老城|新区|城南|城西|交通|县城/.test(area))dom='县城';
+      domains[dom].push({nm:nm,m:m});
+    });
+    /* === 真地图俯视图：南北分层 === */
+    var layout={
+      '家':   {top:2,  height:20, color:'rgba(52,199,89,0.07)',  border:'rgba(52,199,89,0.28)',  icon:'🏠', label:'家·根据地'},
+      '县城': {top:24, height:24, color:'rgba(50,131,250,0.06)', border:'rgba(50,131,250,0.28)', icon:'🏘️', label:'县城（盆地）'},
+      '边境': {top:52, height:22, color:'rgba(255,149,0,0.07)',  border:'rgba(255,149,0,0.28)',  icon:'🌏', label:'边境带（南向40~80km）'},
+      '国外': {top:76, height:22, color:'rgba(255,59,48,0.08)',  border:'rgba(255,59,48,0.32)',  icon:'✈️', label:'境外·金三角'}
+    };
+    h+='<div class="mapview"><div class="compass"></div><div class="mscale"><span class="mscale-bar"></span><span>≈ 80km</span></div>';
+    /* 区域底色块 */
+    ['家','县城','边境','国外'].forEach(function(dom){
+      var arr=domains[dom];if(!arr||arr.length===0)return;
+      var L=layout[dom];var isCur=(dom===curMj||(dom==='家'&&curMj==='县城'&&/别墅|新区/.test(curMi)));
+      var bdW=isCur?'2px':'1px';
+      h+='<div class="marea" style="left:1.5%;right:1.5%;top:'+L.top+'%;height:'+L.height+'%;background:'+L.color+';border:'+bdW+' dashed '+L.border+'"><div class="marea-label">'+L.icon+' '+L.label+'<span class="marea-cnt">'+arr.length+'</span>'+(isCur?'<span class="marea-cnt" style="background:rgba(255,59,48,0.5)">所在域</span>':'')+'</div></div>';
+    });
+    /* 地点 pin 散布在对应区域内 */
+    ['家','县城','边境','国外'].forEach(function(dom){
+      var arr=domains[dom];if(!arr||arr.length===0)return;
+      var L=layout[dom];var n=arr.length;
+      /* 智能散布：按列数自适应，奇数行偏移避免标签重叠 */
+      var cols=Math.min(Math.max(Math.ceil(Math.sqrt(n*1.5)),1),5);
+      var rows=Math.ceil(n/cols);
+      arr.forEach(function(it,idx){
+        var nm=it.nm;var m=it.m;
+        var ctrl=String(_.get(m,'控制方','')||'');
+        var here=(curD&&(curD.indexOf(nm)>=0||nm.indexOf(curD)>=0));
+        var col=idx%cols;var row=Math.floor(idx/cols);
+        var xPct=cols===1?50:(10+col*(80/(cols-1)));
+        if(row%2===1&&cols>1){xPct+=80/(cols-1)/2;if(xPct>92)xPct-=80/(cols-1);}
+        var yPct=L.top+9+(rows===1?(L.height-18)/2:row*((L.height-16)/Math.max(rows-1,1)));
+        var clsCtl=ctrl==='雨辰'?'ctl-me':(ctrl?'ctl-other':'ctl-none');
+        var clsHere=here?' here':'';
+        var labelTxt=nm.length>8?nm.substring(0,8)+'…':nm;
+        var titleTxt=nm+(ctrl?' · '+ctrl:'');
+        h+='<div class="mpin '+clsCtl+clsHere+'" data-mn="'+nm+'" style="left:'+xPct.toFixed(1)+'%;top:'+yPct.toFixed(1)+'%" title="'+titleTxt+'"><div class="mpin-dot"></div><div class="mpin-label">'+labelTxt+'</div></div>';
+      });
+    });
+    h+='</div>';
+    /* 图例 */
+    h+='<div class="mlegend"><span class="mlegend-i"><span class="mlegend-d" style="background:var(--red);box-shadow:0 0 6px rgba(255,59,48,0.7)"></span>当前位置</span><span class="mlegend-i"><span class="mlegend-d" style="background:var(--green)"></span>雨辰控制</span><span class="mlegend-i"><span class="mlegend-d" style="background:var(--orange)"></span>他方控制</span><span class="mlegend-i"><span class="mlegend-d" style="background:#999"></span>未控制</span></div>';
+    h+='<div style="margin-top:8px;padding:8px 10px;background:rgba(50,131,250,0.08);border:1px dashed rgba(50,131,250,0.3);border-radius:6px;font-size:11px;color:var(--t2);line-height:1.55;text-align:center">💡 点击地图上任一点位查看详细信息卡片（含图片、介绍、传送按钮）</div>';
+    /* "其他"未分类区域用列表显示 */
+    if(domains['其他'].length>0){
+      h+='<div style="margin:8px 0 4px;font-size:11px;color:var(--t2);font-weight:600">📍 未分类点位 ('+domains['其他'].length+')</div>';
+      domains['其他'].forEach(function(it){
+        var nm=it.nm;var m=it.m;
+        var ctrl=String(_.get(m,'控制方','')||'');
+        var ctrlClr=ctrl==='雨辰'?'var(--green)':(ctrl?'var(--orange)':'var(--t2)');
+        h+='<div class="mi" data-mn-card="'+nm+'" style="padding:8px 10px;margin-top:4px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:600">'+nm+'</span>'+(ctrl?'<span style="font-size:10px;padding:1px 6px;background:'+ctrlClr+'22;color:'+ctrlClr+';border-radius:999px">'+ctrl+'</span>':'')+'</div></div>';
+      });
+    }
+    /* 当前域骰子事件提示 */
+    var dom2dice={'家':'1d10（家域）','县城':'1d12（县城域）','边境':'1d12（边境域，查证×3）','国外':'1d12（跨境）'};
+    if(curMj&&dom2dice[curMj]){
+      h+='<div style="margin-top:8px;padding:8px 10px;background:rgba(255,149,0,0.08);border:1px dashed rgba(255,149,0,0.3);border-radius:6px;font-size:11px;color:var(--t2);line-height:1.5"><div style="color:var(--orange);font-weight:600;margin-bottom:2px">🎲 当前域骰子</div>'+dom2dice[curMj]+' · 在该域内推进时，AI会自动掷骰生成随机事件。</div>';
+    }
+    $('#tab-map').html(h);
+  }
+
+  /* === 地图详情模态：打开/关闭/渲染 === */
+  function openMapModal(name){
+    var mk=window._ms.mapData||{};
+    if(!name||!mk[name]){showToast('地点不存在');return;}
+    window._ms.modalPin=name;
+    window._ms.modalSlide=0;
+    window._ms.structSlide=0;
+    window._ms.structEditing=null;
+    renderMapModal();
+    $('#map-modal').addClass('show');
+  }
+  function closeMapModal(){
+    window._ms.modalPin=null;
+    window._ms.structEditing=null;
+    window._ms.structSlide=0;
+    $('#map-modal').removeClass('show');
+  }
+  function renderMapModal(){
+    var name=window._ms.modalPin;if(!name)return;
+    var mk=window._ms.mapData||{};
+    var m=mk[name];if(!m){closeMapModal();return;}
+    var isMock=!!m._mock;
+    var dCtrl=String(_.get(m,'控制方','')||'');
+    var dDesc=String(_.get(m,'描述','')||'');
+    var dFeat=String(_.get(m,'特色','')||'');
+    var dArea=String(_.get(m,'区域','')||'');
+    var dGrade=String(_.get(m,'城镇等级','')||'');
+    var dSec=String(_.get(m,'治安','')||'');
+    var dEco=String(_.get(m,'经济','')||'');
+    var dNPCs=String(_.get(m,'常驻NPC','')||'');
+    /* 当前所在判定 */
+    var all=getAllVariables();var w=_.get(all,'stat_data.世界',{});
+    var curD=String(_.get(w,'当前详细地点','')||'');
+    var dHere=(curD&&(curD.indexOf(name)>=0||name.indexOf(curD)>=0));
+    /* tag 样式 */
+    var ctlCls=dCtrl==='雨辰'?'ctl-me':(dCtrl&&dCtrl!=='无'?'ctl-other':'');
+    var ctlIco=dCtrl==='雨辰'?'🏴':(dCtrl&&dCtrl!=='无'?'🚩':'⚪');
+    var secCls='';if(/极好|良好|封闭/.test(dSec))secCls=' sec-good';else if(/较差|混乱|极度/.test(dSec))secCls=' sec-bad';
+    /* 标题 */
+    var titleHtml=name+(isMock?'<span class="mm-mock-tag">MOCK测试</span>':'');
+    $('#mm-title').html(titleHtml);
+    /* 图片库 */
+    renderMapModalGallery();
+    /* 信息区 */
+    var infoH='<div class="mm-tags">';
+    if(dArea)infoH+='<span class="mdetail-tag">📍 '+dArea+'</span>';
+    if(dGrade)infoH+='<span class="mdetail-tag">🏷 '+dGrade+'</span>';
+    if(dCtrl)infoH+='<span class="mdetail-tag '+ctlCls+'">'+ctlIco+' '+dCtrl+'</span>';
+    if(dSec)infoH+='<span class="mdetail-tag'+secCls+'">🛡 治安·'+dSec+'</span>';
+    if(dEco)infoH+='<span class="mdetail-tag">💰 '+dEco+'</span>';
+    if(dHere)infoH+='<span class="mdetail-tag" style="background:rgba(255,59,48,0.18);color:var(--red);border-color:rgba(255,59,48,0.4)">📌 当前所在</span>';
+    infoH+='</div>';
+    if(dDesc)infoH+='<div class="mm-desc">'+dDesc+'</div>';
+    if(dFeat)infoH+='<div class="mm-feat"><b>特色</b>'+dFeat+'</div>';
+    if(dNPCs&&dNPCs!=='无')infoH+='<div class="mm-npc"><b>常驻</b>'+dNPCs+'</div>';
+    $('#mm-info').html(infoH);
+    /* 传送按钮 */
+    if(dHere){
+      $('#mm-tp').addClass('here').html('📌 你已经在这里了').attr('disabled',true).removeAttr('data-mtp');
+    }else{
+      $('#mm-tp').removeClass('here').html('🚀 传送至此').removeAttr('disabled').attr('data-mtp',name);
+    }
+    /* 内部结构板块 */
+    renderMapStructure();
+  }
+  function renderMapModalGallery(){
+    var name=window._ms.modalPin;if(!name)return;
+    var imgs=getMapImages(name);
+    var h='<div class="mm-track" id="mm-track">';
+    imgs.forEach(function(src,idx){
+      h+='<div class="mm-slide" data-slide-idx="'+idx+'">';
+      h+='<img src="'+src+'">';
+      h+='<button class="mm-del" data-del-img="'+idx+'" title="删除这张图">✕</button>';
+      h+='</div>';
+    });
+    /* 添加占位（仅当<5张时） */
+    if(imgs.length<5){
+      h+='<div class="mm-slide empty" data-add-img="1" data-slide-idx="'+imgs.length+'">';
+      h+='<div class="mm-slide-icon">📷</div>';
+      h+='<div>点击添加图片（'+imgs.length+'/5）</div>';
+      h+='</div>';
+    }
+    h+='</div>';
+    /* 左右箭头 */
+    var totalSlides=imgs.length+(imgs.length<5?1:0);
+    if(totalSlides>1){
+      h+='<button class="mm-arrow l" data-mm-prev="1">‹</button>';
+      h+='<button class="mm-arrow r" data-mm-next="1">›</button>';
+      /* 指示点 */
+      h+='<div class="mm-dots">';
+      for(var i=0;i<totalSlides;i++){h+='<div class="mm-dot'+(i===window._ms.modalSlide?' on':'')+'" data-mm-dot="'+i+'"></div>';}
+      h+='</div>';
+    }
+    $('#mm-gallery').html(h);
+    /* 滚动到当前 slide */
+    setTimeout(function(){
+      var $tr=$('#mm-track');if($tr.length===0)return;
+      var w=$tr.width();$tr.scrollLeft(window._ms.modalSlide*w);
+    },50);
+  }
+  function gotoMapSlide(idx){
+    var name=window._ms.modalPin;if(!name)return;
+    var imgs=getMapImages(name);var totalSlides=imgs.length+(imgs.length<5?1:0);
+    if(idx<0)idx=0;if(idx>=totalSlides)idx=totalSlides-1;
+    window._ms.modalSlide=idx;
+    var $tr=$('#mm-track');var w=$tr.width();$tr.animate({scrollLeft:idx*w},250);
+    $('.mm-dot').removeClass('on');$('.mm-dot[data-mm-dot="'+idx+'"]').addClass('on');
+  }
+
+  /* === 内部结构板块渲染 === */
+  function genStructDefault(name,m){
+    /* 没保存过结构数据时，根据地点元数据自动生成默认积木模板 */
+    var dDesc=String(_.get(m,'描述','')||'');
+    var dFeat=String(_.get(m,'特色','')||'');
+    var dCtrl=String(_.get(m,'控制方','')||'');
+    var dGrade=String(_.get(m,'城镇等级','')||'');
+    var dSec=String(_.get(m,'治安','')||'');
+    var lines=[];
+    lines.push('## 外部环境');
+    lines.push(dDesc||'（暂无描述，点击编辑补充建筑外观、周边环境、第一印象）');
+    lines.push('');
+    lines.push('## 内部布局');
+    lines.push('（点击编辑补充内部分区、楼层、房间、动线）');
+    if(dFeat){lines.push('');lines.push('## 关键特色');lines.push(dFeat);}
+    lines.push('');
+    lines.push('## 隐藏功能');
+    lines.push('（雨辰个人改造、监控、保险柜、暗格、通道等只有他知道的设置）');
+    if(dCtrl||dSec||dGrade){
+      lines.push('');
+      lines.push('## 治安与势力');
+      var meta=[];
+      if(dCtrl)meta.push('控制方：'+dCtrl);
+      if(dGrade)meta.push('等级：'+dGrade);
+      if(dSec)meta.push('治安：'+dSec);
+      lines.push(meta.join(' ｜ '));
+    }
+    return lines.join('\n');
+  }
+  function renderMapStructure(){
+    var name=window._ms.modalPin;if(!name)return;
+    var mk=window._ms.mapData||{};var m=mk[name]||{};
+    var d=getMapStruct(name);
+    var text=d.text||'';
+    var hasSaved=!!text;
+    if(!text)text=genStructDefault(name,m);
+    var blocks=parseStructBlocks(text);
+    var imgs=d.images||[];
+    var editing=(window._ms.structEditing===name);
+
+    var h='';
+    /* 头部 */
+    h+='<div class="mm-struct-head">';
+    h+='<div class="ti">🏛 内部结构 <span style="font-size:10px;color:var(--t2);font-weight:500;margin-left:4px">'+(hasSaved?'已自定义':'默认模板')+' · '+blocks.length+'块 · '+imgs.length+'/5图</span></div>';
+    h+='<div class="actions">';
+    if(editing){
+      h+='<button class="mm-struct-btn save" data-struct-save="1">💾 保存</button>';
+      h+='<button class="mm-struct-btn cancel" data-struct-cancel="1">取消</button>';
+    }else{
+      h+='<button class="mm-struct-btn" data-struct-edit="1">✎ 编辑</button>';
+    }
+    h+='</div></div>';
+    /* 主体 */
+    h+='<div class="mm-struct-body">';
+
+    /* 图库轮播 */
+    h+='<div class="mm-struct-gallery"><div class="mm-struct-track" id="mm-struct-track">';
+    imgs.forEach(function(src,idx){
+      h+='<div class="mm-struct-slide" data-struct-slide-idx="'+idx+'">';
+      h+='<img src="'+src+'">';
+      h+='<button class="mm-struct-del" data-struct-del-img="'+idx+'" title="删除这张结构图">✕</button>';
+      h+='</div>';
+    });
+    if(imgs.length<5){
+      h+='<div class="mm-struct-slide empty" data-struct-add-img="1">';
+      h+='<div class="mm-struct-slide-icon">📐</div>';
+      h+='<div>点击添加结构图（'+imgs.length+'/5）</div>';
+      h+='</div>';
+    }
+    h+='</div>';
+    var totalStructSlides=imgs.length+(imgs.length<5?1:0);
+    if(totalStructSlides>1){
+      h+='<button class="mm-struct-arrow l" data-struct-prev="1">‹</button>';
+      h+='<button class="mm-struct-arrow r" data-struct-next="1">›</button>';
+      h+='<div class="mm-struct-dots">';
+      for(var si=0;si<totalStructSlides;si++){h+='<div class="mm-struct-dot'+(si===window._ms.structSlide?' on':'')+'" data-struct-dot="'+si+'"></div>';}
+      h+='</div>';
+    }
+    h+='</div>';
+
+    /* 文本区 / 积木区 */
+    if(editing){
+      h+='<div class="mm-struct-edit-area">';
+      h+='<div class="mm-struct-syntax">📝 用 <code>## 标题</code> 分块；空行无所谓。每段 <code>## 开头</code> 自动渲染成一张积木卡片。可随便加段、删段、重排。</div>';
+      h+='<textarea class="mm-struct-textarea" id="mm-struct-textarea" placeholder="## 外部环境&#10;（描述...）&#10;&#10;## 内部布局&#10;（描述...）">'+_msEsc(text)+'</textarea>';
+      h+='</div>';
+    }else{
+      if(blocks.length===0){
+        h+='<div class="mm-struct-empty">尚未填写内部结构。<span class="hint">点击右上角「✎ 编辑」按钮，或自动加载的默认模板补充内容。</span></div>';
+      }else{
+        blocks.forEach(function(b){
+          h+='<div class="mm-struct-block">';
+          if(b.title)h+='<span class="bk-ti">'+_msEsc(b.title)+'</span>';
+          h+=_msEsc(b.body);
+          h+='</div>';
+        });
+        if(!hasSaved){
+          h+='<div class="mm-struct-syntax" style="margin-top:2px">💡 以上为根据地点元数据自动生成的默认结构模板，点击「✎ 编辑」可自定义保存。</div>';
+        }
+      }
+    }
+
+    h+='</div>';
+    $('#mm-structure').html(h);
+
+    /* 滚动到当前 slide */
+    setTimeout(function(){
+      var $tr=$('#mm-struct-track');if($tr.length===0)return;
+      var w=$tr.width();$tr.scrollLeft(window._ms.structSlide*w);
+    },50);
+  }
+  function gotoStructSlide(idx){
+    var name=window._ms.modalPin;if(!name)return;
+    var d=getMapStruct(name);var imgs=d.images||[];
+    var totalSlides=imgs.length+(imgs.length<5?1:0);
+    if(idx<0)idx=0;if(idx>=totalSlides)idx=totalSlides-1;
+    window._ms.structSlide=idx;
+    var $tr=$('#mm-struct-track');var w=$tr.width();$tr.animate({scrollLeft:idx*w},250);
+    $('.mm-struct-dot').removeClass('on');$('.mm-struct-dot[data-struct-dot="'+idx+'"]').addClass('on');
+  }
+
+  /* === Tab数量徽章 === */
+  function rTabCounts(d,arc){
+    var shopC=Object.keys(_.get(d,'系统.商品列表',{})).length;
+    var agC=0;_.forEach(arc,function(n){var ro=String(_.get(n,'代理人身份','无')||'无');if(ro&&ro!=='无'&&ro!=='-')agC++;});
+    var indC=Object.keys(_.get(d,'势力.产业',{})).length;
+    var mapC=Object.keys(_.get(d,'地图标记',{})).length;
+    var loanC=Object.keys(_.get(d,'势力.借贷记录',{})).length;
+    $('#tb-eco-num').text(loanC);
+    $('#tb-shop-num').text(shopC);
+    $('#tb-fac-num').text(indC+agC);
+    $('#tb-map-num').text(mapC);
+  }
+
+  function bindEv(){
+    function syncCollapse(){var c=window._ms.collapsed;$('.m-body').toggleClass('off',c);$('.glance').toggle(!c);$('.sum-arr').css('transform',c?'rotate(-90deg)':'');$('.bottom-toggle').toggleClass('collapsed',c).find('.bt-text').text(c?'展开':'折叠');}
+    $(document).off('click.sum').on('click.sum','.sum-bar',function(){window._ms.collapsed=!window._ms.collapsed;syncCollapse();});
+    $(document).off('click.bot').on('click.bot','.bottom-toggle',function(e){e.stopPropagation();window._ms.collapsed=!window._ms.collapsed;syncCollapse();});
+    $(document).off('click.npi').on('click.npi','.npi',function(){window._ms.activeNpc=$(this).data('nn');r();});
+    $(document).off('change.nsel').on('change.nsel','#npc-select',function(){var v=$(this).val();if(v){window._ms.activeNpc=v;r();}});
+    $(document).off('click.tab').on('click.tab','.tab-i',function(){var id=$(this).data('tab');window._ms.activeTab=id;$('.tab-i').removeClass('on');$(this).addClass('on');$('.tab-pane').removeClass('on');$('#tab-'+id).addClass('on');});
+    $(document).off('click.l2h').on('click.l2h','[data-tl2]',function(e){e.stopPropagation();var id=$(this).data('tl2');window._ms.openL2[id]=!window._ms.openL2[id];$(this).closest('.l2').toggleClass('on',window._ms.openL2[id]);});
+    $(document).off('click.l3h').on('click.l3h','[data-tl3]',function(e){e.stopPropagation();var id=$(this).data('tl3');window._ms.openL3[id]=!window._ms.openL3[id];$(this).closest('.l3').toggleClass('on',window._ms.openL3[id]);});
+    $(document).off('click.buy').on('click.buy','[data-bn]',function(){if($(this).hasClass('off'))return;fill('购买【'+$(this).data('bn')+'】（消耗'+$(this).data('bp')+'元）');});
+    $(document).off('click.sr').on('click.sr','#btn-sr',function(){fill('【强制刷新黑市商城】');});
+
+    /* === 地图交互：点击pin/未分类卡片打开模态框 === */
+    $(document).off('click.mp').on('click.mp','.mpin',function(e){e.stopPropagation();var nm=$(this).data('mn');if(!nm)return;openMapModal(nm);});
+    $(document).off('click.mi').on('click.mi','[data-mn-card]',function(e){e.stopPropagation();var nm=$(this).data('mn-card');if(!nm)return;openMapModal(nm);});
+
+    /* === 模态框：返回按钮 === */
+    $(document).off('click.mmback').on('click.mmback','#mm-back',function(){closeMapModal();});
+    /* ESC 关闭 */
+    $(document).off('keydown.mmesc').on('keydown.mmesc',function(e){if(e.key==='Escape'&&window._ms.modalPin)closeMapModal();});
+
+    /* === 模态框：传送按钮 === */
+    $(document).off('click.mmtp').on('click.mmtp','#mm-tp',function(){var nm=$(this).attr('data-mtp');if(!nm)return;fill('前往【'+nm+'】');closeMapModal();});
+
+    /* === 模态框：左右箭头 + 指示点 === */
+    $(document).off('click.mmprev').on('click.mmprev','[data-mm-prev]',function(e){e.stopPropagation();gotoMapSlide(window._ms.modalSlide-1);});
+    $(document).off('click.mmnext').on('click.mmnext','[data-mm-next]',function(e){e.stopPropagation();gotoMapSlide(window._ms.modalSlide+1);});
+    $(document).off('click.mmdot').on('click.mmdot','[data-mm-dot]',function(e){e.stopPropagation();gotoMapSlide(parseInt($(this).data('mm-dot'),10)||0);});
+
+    /* === 模态框：滑动同步指示点 === */
+    $(document).off('scroll.mmtrack').on('scroll.mmtrack','#mm-track',_.debounce(function(){
+      var $tr=$(this);var w=$tr.width();if(w===0)return;
+      var idx=Math.round($tr.scrollLeft()/w);
+      if(idx!==window._ms.modalSlide){
+        window._ms.modalSlide=idx;
+        $('.mm-dot').removeClass('on');$('.mm-dot[data-mm-dot="'+idx+'"]').addClass('on');
+      }
+    },120));
+
+    /* === 模态框：点击空占位添加图片 === */
+    $(document).off('click.mmadd').on('click.mmadd','[data-add-img]',function(e){e.stopPropagation();window._mmTarget=window._ms.modalPin;$('#mm-file').trigger('click');});
+    $(document).off('change.mmfile').on('change.mmfile','#mm-file',function(){
+      var f=this.files[0];if(!f||!window._mmTarget)return;
+      compressMapImg(f,function(url){
+        var ok=addMapImage(window._mmTarget,url);
+        if(ok){showToast('图片已添加');renderMapModalGallery();}
+      });
+      $(this).val('');
+    });
+
+    /* === 模态框：删除图片 === */
+    $(document).off('click.mmdel').on('click.mmdel','[data-del-img]',function(e){e.stopPropagation();
+      var idx=parseInt($(this).data('del-img'),10);if(isNaN(idx))return;
+      var name=window._ms.modalPin;if(!name)return;
+      delMapImage(name,idx);
+      var imgs=getMapImages(name);
+      if(window._ms.modalSlide>=imgs.length+(imgs.length<5?1:0))window._ms.modalSlide=Math.max(0,imgs.length+(imgs.length<5?1:0)-1);
+      showToast('已删除');
+      renderMapModalGallery();
+    });
+
+    /* === 内部结构板块：编辑模式切换 === */
+    $(document).off('click.msedit').on('click.msedit','[data-struct-edit]',function(e){
+      e.stopPropagation();
+      var name=window._ms.modalPin;if(!name)return;
+      var d=getMapStruct(name);
+      if(!d.text){d.text=genStructDefault(name,(window._ms.mapData||{})[name]||{});setMapStructText(name,d.text);}
+      window._ms.structEditing=name;
+      renderMapStructure();
+      setTimeout(function(){var $ta=$('#mm-struct-textarea');if($ta.length)$ta.focus();},80);
+    });
+    $(document).off('click.mscancel').on('click.mscancel','[data-struct-cancel]',function(e){
+      e.stopPropagation();
+      window._ms.structEditing=null;
+      renderMapStructure();
+    });
+    $(document).off('click.mssave').on('click.mssave','[data-struct-save]',function(e){
+      e.stopPropagation();
+      var name=window._ms.modalPin;if(!name)return;
+      var $ta=$('#mm-struct-textarea');if($ta.length===0)return;
+      var newText=$ta.val()||'';
+      setMapStructText(name,newText);
+      window._ms.structEditing=null;
+      showToast('内部结构已保存');
+      renderMapStructure();
+    });
+
+    /* === 内部结构板块：图片添加/删除/翻页 === */
+    $(document).off('click.msaddimg').on('click.msaddimg','[data-struct-add-img]',function(e){
+      e.stopPropagation();
+      window._msTarget=window._ms.modalPin;
+      $('#mm-struct-file').trigger('click');
+    });
+    $(document).off('change.msfile').on('change.msfile','#mm-struct-file',function(){
+      var f=this.files[0];if(!f||!window._msTarget)return;
+      compressMapImg(f,function(url){
+        var ok=addMapStructImage(window._msTarget,url);
+        if(ok){
+          showToast('结构图已添加');
+          var d=getMapStruct(window._msTarget);
+          window._ms.structSlide=Math.max(0,d.images.length-1);
+          renderMapStructure();
+        }
+      });
+      $(this).val('');
+    });
+    $(document).off('click.msdelimg').on('click.msdelimg','[data-struct-del-img]',function(e){
+      e.stopPropagation();
+      var idx=parseInt($(this).data('struct-del-img'),10);if(isNaN(idx))return;
+      var name=window._ms.modalPin;if(!name)return;
+      delMapStructImage(name,idx);
+      var d=getMapStruct(name);var totalSlides=d.images.length+(d.images.length<5?1:0);
+      if(window._ms.structSlide>=totalSlides)window._ms.structSlide=Math.max(0,totalSlides-1);
+      showToast('已删除');
+      renderMapStructure();
+    });
+    $(document).off('click.msprev').on('click.msprev','[data-struct-prev]',function(e){e.stopPropagation();gotoStructSlide(window._ms.structSlide-1);});
+    $(document).off('click.msnext').on('click.msnext','[data-struct-next]',function(e){e.stopPropagation();gotoStructSlide(window._ms.structSlide+1);});
+    $(document).off('click.msdot').on('click.msdot','[data-struct-dot]',function(e){e.stopPropagation();gotoStructSlide(parseInt($(this).data('struct-dot'),10)||0);});
+    $(document).off('scroll.mstrack').on('scroll.mstrack','#mm-struct-track',_.debounce(function(){
+      var $tr=$(this);var w=$tr.width();if(w===0)return;
+      var idx=Math.round($tr.scrollLeft()/w);
+      if(idx!==window._ms.structSlide){
+        window._ms.structSlide=idx;
+        $('.mm-struct-dot').removeClass('on');$('.mm-struct-dot[data-struct-dot="'+idx+'"]').addClass('on');
+      }
+    },120));
+
+    $(document).off('click.av').on('click.av','.av-lg',function(e){e.stopPropagation();window._avTarget=$(this).data('av');$('#av-file').trigger('click');});
+    $(document).off('change.av').on('change.av','#av-file',function(){var f=this.files[0];if(!f||!window._avTarget)return;compressImg(f,function(url){setAvatar(window._avTarget,url);r();showToast('头像已更新');});$(this).val('');});
+  }
+
+  async function init(){
+    // 先让面板可见，再等 MVU
+    try {
+      await waitGlobalInitialized('Mvu');
+    } catch(e) {
+      console.warn('[mvu] MVU初始化等待失败:', e);
+    }
+    try { r(); } catch(e) { console.error('[mvu] 渲染失败:', e); }
+    try { bindEv(); } catch(e) {}
+    try {
+      eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, function(){
+        try { r(); } catch(e) {}
+      });
+    } catch(e) {}
+  }
+  $(errorCatched(init));
+</script>
+</head>
+<body>
+<div id="mvu-root">
+  <div class="sum-bar">
+    <div class="sum-l"><span id="s-date"></span><span id="s-time"></span></div>
+    <div class="sum-r"><span id="s-weather"></span><span id="s-loc"></span><span class="sum-money" id="s-money"></span><div class="sum-arr">▼</div></div>
+  </div>
+  <div class="glance" id="glance"></div>
+  <div class="m-body">
+    <!-- 顶部：内心想法（常驻不折叠） -->
+    <div class="top-zone">
+      <div id="top-body"></div>
+    </div>
+    <!-- 下方双栏：左角色追踪 右Tab切换 -->
+    <div class="split-zone">
+      <!-- 左栏：角色追踪 -->
+      <div class="col-l">
+        <div class="col-title lcol">🎭 角色追踪<span class="cnt" id="npc-cnt">0人</span></div>
+        <div id="npc-list"></div>
+        <div class="col-body">
+          <div id="nd"></div>
+        </div>
+      </div>
+      <!-- 右栏：经营面板 -->
+      <div class="col-r">
+        <div class="col-title rcol">📊 经营面板</div>
+        <div class="tab-bar">
+          <button class="tab-i on" data-tab="eco">💰 经济<span class="tb-num" id="tb-eco-num">0</span></button>
+          <button class="tab-i" data-tab="shop">🛒 商城<span class="tb-num" id="tb-shop-num">0</span></button>
+          <button class="tab-i" data-tab="fac">⚔️ 势力<span class="tb-num" id="tb-fac-num">0</span></button>
+          <button class="tab-i" data-tab="map">🗺️ 地图<span class="tb-num" id="tb-map-num">0</span></button>
+        </div>
+        <div class="tab-body">
+          <div class="tab-pane on" id="tab-eco"></div>
+          <div class="tab-pane" id="tab-shop"></div>
+          <div class="tab-pane" id="tab-fac"></div>
+          <div class="tab-pane" id="tab-map"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <div class="bottom-toggle"><span class="bt-text">折叠</span><span class="ba">▼</span></div>
+  </div>
+</div>
+<div class="toast" id="mvu-toast"></div>
+<input type="file" id="av-file" accept="image/*" style="display:none">
+
+<!-- 地图地点详情模态框 -->
+<div class="map-modal" id="map-modal">
+  <div class="mm-header">
+    <button class="mm-back" id="mm-back" title="返回（ESC）">‹</button>
+    <div class="mm-title" id="mm-title"></div>
+  </div>
+  <div class="mm-body">
+    <div class="mm-gallery" id="mm-gallery"></div>
+    <div class="mm-info" id="mm-info"></div>
+    <div class="mm-structure" id="mm-structure"></div>
+    <button class="mm-tp" id="mm-tp">🚀 传送至此</button>
+  </div>
+</div>
+<input type="file" id="mm-file" accept="image/*" style="display:none">
+<input type="file" id="mm-struct-file" accept="image/*" style="display:none">
+```
